@@ -34,21 +34,23 @@ A table, one row per line, columns in this order:
 | Purpose | one sentence: what is true when the line is done |
 | Status | one of `idea`, `researched`, `designed`, `active`, `done`, `dropped` |
 | Needs | `none`, or a comma-separated list of line names and `WI <id>` tokens that must be done before this line can start |
-| Pointers | its discovery, research archives, design, review and phases, as links, as each appears |
+| Pointers | its discovery, research archives, design, review and phases, as links, as each appears; a short note may stand where a link is expected later |
 
-Below the table: **Order**, prose for the owner's preferences among unlocked lines; **Coordination**
+Below the table: **Order**, prose for the owner's preferences among unlocked lines and the
+sequencing within a line; **Coordination**
 when any line is shared with another party; **Decisions**, dated and append-only (`Design.md`).
 
 ## The Line
 
 - **Status** is manual, like a project's. `idea`: named, nothing else. `researched`: a discovery or
-  a research archive exists. `designed`: its design is approved. `active`: a phase filed from it is
-  active, or a member work item is open. `done`: every phase filed from it is complete and its
-  design names no unfilled phase. `dropped`: the owner ended it; the row stays, with a dated
+  a research archive exists. `designed`: its design is approved (a draft under review leaves the status as it was). `active`: work has begun and the line is not done — a
+  phase filed from it is not yet complete, or its design names a phase not yet filed. `done`:
+  every phase filed from it is complete and its design names no unfilled phase. `dropped`: the owner ended it; the row stays, with a dated
   Decisions entry saying why. A line may have phases and no design when the owner files them
-  directly, a hardening loop for instance; it is `active` from its first open member.
+  directly, a hardening loop for instance; it is `active` from its first phase's filing.
 - **Needs** are modelled, as `blocked_by` is on a work item, where sequencing between one line's
-  phases stays prose in its design (`Phase.md`). A need is a hard gate on starting, not a
+  phases stays prose: its design's decomposition states it, and the Order section carries it
+  thereafter (`Phase.md`). A need is a hard gate on starting, not a
   preference: a line is **unlocked** when every line it names is `done` and every work item it
   names has a terminal status (`Retire.md`). Preferences among unlocked lines are prose under
   Order. A line names only lines on the same roadmap and work items; a need on another project's
@@ -66,7 +68,9 @@ when any line is shared with another party; **Decisions**, dated and append-only
    design that splits into more than one line. Name its needs when known; `none` otherwise.
 3. **Advance** — the session that records an event moves the status: a discovery or archive lands
    (`researched`), a design is approved (`designed`), a phase is activated or a member opened
-   (`active`), the last phase closes (`done`; `Complete.md` and `Phase.md` point here).
+   (`active`), the last phase closes (`done`; `Complete.md` and `Phase.md` point here). When a
+   phase is filed from the line's design (`Phase.md` step 1), the same edit adds it to the line's
+   Pointers: a phase no row points at is invisible to the tree.
 4. **Drop** — set `dropped` and append the dated reason. Never delete a row: a roadmap that loses
    lines silently is the failure it exists to prevent.
 5. **Coordinate** — for a line shared with another party, the Coordination section names the line,

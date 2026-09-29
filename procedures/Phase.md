@@ -77,9 +77,9 @@ Tooling keys members by folder name, never by bare ID, because IDs in the tree a
 
 ## Procedure
 
-1. **Create** — confirm the owning project exists and the slug is free within it. Write the record with `status: pending`, the Purpose, and the Exit criteria; add Planned members if known. Prefer `workflow-phase-create`; otherwise write the file to the format above. Note the phase in the owning project's document (Optional Content, `Project.md`).
+1. **Create** — confirm the owning project exists and the slug is free within it. Write the record with `status: pending`, the Purpose, and the Exit criteria; add Planned members if known. Prefer `workflow-phase-create`; otherwise write the file to the format above. Note the phase in the owning project's document (Optional Content, `Project.md`) and, when the project keeps a roadmap, in its line's Pointers (`Roadmap.md`); the tool writes the record only.
 2. **Declare** — each member work item sets its `phase` field. Work items created later join by declaring; nothing is edited in the phase record.
-3. **Activate** — set `status: active` by hand when work on a member begins. The tooling's derived state (open and terminal counts, mid-flight members) shows whether that is true; a declared status that disagrees with the derived state is reported, not hidden.
+3. **Activate** — set `status: active` by hand when work on a member begins, update the note in the owning project's document, and move the phase's line to `active` when the project keeps a roadmap and the line is not already (`Roadmap.md`). The tooling's derived state (open and terminal counts, mid-flight members) shows whether that is true; a declared status that disagrees with the derived state is reported, not hidden.
 4. **Close** — the gate, in order:
    1. Compute the members from declarations across `docs/pending/`, `docs/hold/`, and `docs/archive/`.
    2. **Refuse while any member is open**, naming the open members. A member is open unless its status is one the tooling treats as terminal — `complete`, `completed`, `superseded`, `declined`, `reverted`. A missing status, `pending`, `deferred`, and any unrecognised value are open. A member in `docs/hold/` with an open status is open: held work is owed work. An archived member is terminal by construction (`Archive.md` requires a terminal status first).
@@ -100,7 +100,7 @@ There is no override flag. The owner can always edit the file by hand and the to
 
 ## Guidance
 
-- Sequencing between phases ("decompose checkpoint 3 when 2 is reached") is prose in the project document. It is a judgement made at a review, not a dependency edge, and is not modelled. The dependency that is modelled is a line's needs on the project's roadmap (`Roadmap.md`).
+- Sequencing between phases ("decompose checkpoint 3 when 2 is reached") is prose in the project document, or in the roadmap's Order section when the project keeps one (`Roadmap.md`), never both; the line's design states it first. It is a judgement made at a review, not a dependency edge, and is not modelled. The dependency that is modelled is a line's needs on the project's roadmap (`Roadmap.md`).
 - Keep the record short. Purpose and exit criteria are a paragraph each; a phase that takes longer to write than a work item is trying to be a design.
 - A phase spanning projects is still owned by one project and appears on that project's surfaces; the members' own backlogs are unchanged. A cross-cutting effort nobody owns is a project.
 - When a work item completes and it was the last open member of its phase, say so in the completion report and point here (`Complete.md`, step 3). Do not close the phase from a work item's pipeline.
