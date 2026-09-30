@@ -52,7 +52,13 @@ Tools that expose write and delete operations alongside reads require deliberate
 - An MCP server or CLI that exposes destructive subcommands should be constrained by permission rules rather than by intention alone.
 
 ## Matching Processes by Command Line
-`pkill -f` and `pgrep -f` match against every process's full command line, the invoking shell's included: `pkill -f 'go test'` run through `bash -c` kills the shell that carries it, and `pgrep -f` reports a match when nothing else is running. Bracket one character of the pattern so it cannot match itself — `pkill -f '[g]o test'` — or match by pid. Source: WI 1628.
+`pkill -f` and `pgrep -f` match against every process's full command line, the invoking shell's included: `pkill -f 'go test'` run through a shell that carries it kills that shell, and `pgrep -f` reports a match when nothing else is running. Bracketing one character — `pkill -f '[g]o test'` — guards only the pattern's own spelling: an unbracketed copy of the text anywhere else in the command still matches the shell that carries it, whether in a heredoc, a script body, another argument, or a wrapper shell holding the whole command. Prefer, in order:
+
+- **The pid the script recorded** — `$!` after starting the process. Signal it, then poll `kill -0` with a time limit and send `kill -9` when the limit passes: `kill -0` still answers straight after a signal, and `wait` reaps only a child of the same shell and blocks while the process ignores the signal. For a process tree, run `set -m` and start the tree as one command, a pipeline wrapped in `sh -c`: with job control on, that background job leads its own process group, `$!` is the group, and `kill -- -$!` stops the tree. Save the id to a file when a later command stops it.
+- **The exact process name, where it names the target alone** — `pgrep -x <name>` reads the kernel's process name, cut to 15 characters; for a longer name, `pidof <name>`. A name several things share, such as `go` or `python3`, is not a match.
+- **`pgrep -af` with the bracket, alone in its command** — its own tool call, never a line of a larger script. Read the list, then signal the pids that are the target: `pkill -f` also stops other sessions' processes under the same user.
+
+Source: WIs 1141, 1202, 1628, 1947, 1968, 2036.
 
 ## Recording Tool Knowledge
 Tool findings decay. When work turns up something non-obvious about a tool — a missing flag, a surprising default, an auth quirk — record it:
