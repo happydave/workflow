@@ -46,6 +46,6 @@ If a pre-commit hook fails, fix the underlying issue and retry — do not amend 
 
 ### 5. Confirm
 
-Run `git log -1` to confirm the commit was recorded with the correct message and author.
+Confirm the commit from git's own output, read in the same command that makes it: `git -C <repo> commit … && git -C <repo> log -1 --format='%h %s %an'`, the same `-C <repo>` on both, so a failed commit prints nothing. Check that the subject and author are this commit's, not another session's.
 
-Report the commit hash and subject line to the requester.
+Report the commit hash and subject line to the requester, with the repository named beside each hash. Copy the hash from that output — never from memory, never written ahead of the command, and never in a message sent in the same step as the commit. An artifact or report that names this commit is written after it, from that output; a file never names the commit that changes it, whose hash goes in the report. Source: WIs 2069, 2089, 2103, 2109, 2110.
