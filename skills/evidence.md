@@ -105,6 +105,16 @@ cover. A timeout, a skip, or a package that never reported is not a pass, and a 
 incomplete run is not a zero. Confirm completeness explicitly — for Go, a package that prints no
 `ok` line has no result, whatever the exit status suggests.
 
+### A Count Comes From the Whole Population
+A count is computed over the whole population — `wc -l`, `grep -c`, or the tool's own total — never
+read off a listing cut short by `head`, a pager or a display limit, and never computed over input cut
+short the same way (`head -100000 log | grep -c`): either counts only what it saw. A truncated listing
+illustrates; a count over part of the input is a sample, reported with its size and never as the
+count. A capped query (a
+`LIMIT`, a page size, `--max-count`, or a tool's default such as `gh`'s 30) names its cap, and a result
+that reaches the cap is a lower bound until an uncapped run gives the count. Say what was counted —
+lines, matches, rows, files or groups — and over what the tool scanned (`rg` skips ignored files). Source: WIs 1683, 2107, 2119.
+
 ### Baseline the Unchanged Build Before Calling It a Regression
 A surprising number from a changed build is compared against the unchanged build, on the same
 machine, before it is attributed to anything. Without that control run, "the change made it worse"
