@@ -82,8 +82,8 @@ later round re-touches an earlier claim.
 Structure, in order (see the storage section above for worked examples):
 
 1. **Header** (above a horizontal rule; ours, not part of the prompt): round number, transport
-   (researcher subagent or external session), generated date, and the exact paste-destination path
-   for the reply. Then the rule — everything below it is the prompt, one select-to-end copy.
+   (researcher subagent or external session), generated date, the exact paste-destination path
+   for the reply, and where the capsule's facts about our system were checked: the files read and each run's command and what it showed. Then the rule — everything below it is the prompt, one select-to-end copy.
 2. **Opener** — a polite, complete request ("Please provide a thorough, current (<month year>)
    research pass on **<subject>** …"), never a bare imperative, plus an instruction to research
    fresh rather than rely on trained knowledge.
@@ -91,7 +91,10 @@ Structure, in order (see the storage section above for worked examples):
    who we are, what exists, constraints (budget, stack, license bar), and **relevant prior
    findings** (from earlier rounds or earlier discoveries) so the researcher builds on them instead
    of rediscovering them. Curation is the skill: too little yields generic answers, too much buries
-   the questions.
+   the questions. What the capsule, a prior finding or a working hypothesis says of our own
+   system — its numbers, limits, structure and current behaviour — is taken from the code under `Plan.md`'s open-and-verify, not paraphrased from work
+   items or notes, and the header names the files and runs it came from: a wrong fact here steers
+   every researcher toward what we already have. Source: WIs 2130, 2142.
 4. **The decisions this research informs** — one line each.
 5. **Questions** — each with its working hypothesis.
 6. **Out of scope** — including what is deliberately left to local spikes (`Spike.md`) or other rounds.
@@ -159,7 +162,7 @@ Persist the brief, then execute by transport:
 
 ## Required Content in the Brief Artifact
 
-- **Header**: round/series position, transport, generated date, paste-destination path.
+- **Header**: round/series position, transport, generated date, paste-destination path, and the sources of the capsule's facts about our system.
 - **The prompt**: everything below the rule, self-contained per steps 2–4.
 
 ## Guidance
