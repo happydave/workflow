@@ -87,10 +87,11 @@ A claim that the thing under test is fine — nothing was lost, the sweep confir
 it, it is read nowhere — is written where being fine is the expected answer, and nobody goes looking
 for the bug behind it. Before commit, take each such claim in the prose that reports a result or a
 survey finding and verify it, label it at the confidence it earns, or delete it. The floor is
-mechanical:
+mechanical, run over the Markdown paths the commit names (`GitCommit.md` step 2), not the index,
+which in a shared clone holds other sessions' work:
 
 ```sh
-git diff --cached -U0 -- '*.md' | grep -E '^\+[^+]' | grep -wiE 'every|no|none|nothing|nowhere|always|never|confirms'
+git diff -M HEAD -U0 -- <this change's .md paths, both of a rename's> | grep -E '^\+[^+]' | grep -wiE 'every|no|none|nothing|nowhere|always|never|confirms'
 ```
 
 Settle each hit the same three ways, a verification being the search that would refute it; a hit that
