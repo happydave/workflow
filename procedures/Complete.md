@@ -37,13 +37,16 @@ If a `Completed Date` or similar metadata field is used in the project, update t
 
 ### 3. Update Project
 
-Update the work item status in the project doc (if a project is specified).
+If a project is specified, move the work item's row from the project's backlog to the project's
+history log (`history.md`), its status cell the terminal word with its date and the commit it landed at.
+Its findings stay in its own artifacts, and anything it decided goes in a decision entry in
+`decisions.md`; the row carries neither (`Project.md`, **Backlog** and **Decisions**).
 
-If this completion **closes a design line or milestone** (its last open work item is now closed),
-move that line's completed rows and version-history prose from the project's anchor document
-into the project's history log **in the same edit**, leaving the anchor a one-line summary +
-history link. Where the project keeps a roadmap, the line's row moves to `done` in the same edit
-(`Roadmap.md`). Anchors carry open work; history carries done work — offloading at the closure
+If this completion **closes a design line** (its last open work item is now closed), move that
+line's version-history prose from the project's anchor document into the project's history log
+**in the same edit**, leaving the anchor a one-line summary + history link; a line kept as a phase
+does this at the phase's close instead (`Phase.md`, Close step 6). Where the project keeps a
+roadmap, the line's row moves to `done` in the same edit (`Roadmap.md`). Anchors carry open work; history carries done work — offloading at the closure
 boundary keeps the anchor from silently re-accumulating (the failure mode is rows accreting
 until a project assessment forces a cleanup).
 

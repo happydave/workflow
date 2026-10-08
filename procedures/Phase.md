@@ -60,7 +60,7 @@ project: <owner-slug>
 
 - **Planned members** — the work items intended for this phase, by ID where they exist and by title where they do not. This list is a planning device and carries **no authority** over membership; the close step reads it back as a checklist.
 - **Members** — a table the tooling can regenerate from declarations. If present it is derived content and is subject to the same drift reconciliation as a project's backlog table.
-- **Decisions** — dated, append-only entries following the Decision Records convention in `Design.md`.
+- **Decisions** — dated, append-only entries about the phase itself — its scope, its exit criteria, its close — following the Decision Records convention in `Design.md`. A decision about the project's work goes in the project's `decisions.md` (`Project.md`, **Decisions**).
 
 ## Membership
 
@@ -84,9 +84,10 @@ Tooling keys members by folder name, never by bare ID, because IDs in the tree a
    1. Compute the members from declarations across `docs/pending/`, `docs/hold/`, and `docs/archive/`.
    2. **Refuse while any member is open**, naming the open members. A member is open unless its status is one the tooling treats as terminal — `complete`, `completed`, `superseded`, `declined`, `reverted`. A missing status, `pending`, `deferred`, and any unrecognised value are open. A member in `docs/hold/` with an open status is open: held work is owed work. An archived member is terminal by construction (`Archive.md` requires a terminal status first).
    3. Read back the Planned members list and report, as **warnings, never refusals**, any entry that resolves to no work item ("planned, never created") or to a work item that does not declare this phase. The owner may well have dropped the entry deliberately; the warning exists because a work item intended for a phase and never written is exactly the "left behind" case.
-   4. Confirm any exit criteria beyond membership are met, and run any phase-close check a skill applying to the members' changes defines. Record the evidence of both, with the commits it certifies, as a dated entry in the record. A failed check refuses the close; its fix is a work item that joins the phase.
+   4. Confirm any exit criteria beyond membership are met, and run any phase-close check a skill applying to the members' changes defines. Record the evidence of both, with the commits it certifies, as a dated entry in the record's Decisions. A failed check refuses the close; its fix is a work item that joins the phase.
    5. Set `status: complete`. Prefer `workflow-phase-complete`, which applies steps 1–3 and refuses on 2; by hand, apply the same gate and say so in the dated entry.
-   6. Update the owning project's document, as `Complete.md` has work items do. If this closes a design line, offload its completed rows to the project's history in the same edit, and move the line to `done` on the project's roadmap when it keeps one; the owner's pick of the next line is recorded there too (`Roadmap.md`, step 6).
+   6. Update the owning project's document: move the phase's row to the project's `history.md`, its status `complete` with this close's date. If this closes a design line, move the line's version-history prose there in the same edit, and move the line to `done` on the project's roadmap when it keeps one; the owner's pick of the next line is recorded there too (`Roadmap.md`, step 6).
+   7. Move the project's closed period — every entry in its `decisions.md` dated on or before this close, whichever phase it concerns — whole and in order to the end of the project's newest `decisions-history` file — or into a new numbered successor when the move would take that file past one read (`Project.md`, **Size**) — and check that each line of the project's Standing decisions list names the file its entry now lives in (`Project.md`, **Decisions**).
 
 Phases **never auto-complete** when their last member closes, because exit criteria may exceed membership, and a phase **never blocks** a member's own completion or archival. The close gate is the only enforcement point.
 

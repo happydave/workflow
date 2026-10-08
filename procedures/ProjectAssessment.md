@@ -33,7 +33,7 @@ Project Assessment fills the gap between PlanReview (pre-implementation, single 
 ### 1. Locate Project Artifacts
 
 Identify and read:
-- The project document (`project.md`) for the named project.
+- The project document (`project.md`) for the named project, with its decision logs and history (`decisions.md`, `decisions-history.md`, `history.md` and their numbered successors) where they exist.
 - All design documents referenced by or co-located with the project document.
 - All work items associated with the project, in any state (pending, active, complete, archived, on hold).
 - All phase records under the project's `phases/` folder (`Phase.md`), together with the work items that declare each phase, including declarers from other projects.

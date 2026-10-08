@@ -17,6 +17,8 @@ Projects are "never finished" in the traditional sense; they exist as long as th
 
 Projects are documented in a central location (e.g., a `tickets` repository), not within individual code repositories. Each project has a folder at `docs/projects/<slug>/` which holds the project record and prose artifacts:
 
+- `decisions.md`: The decision log of the open period, since the last phase or milestone close; `decisions-history.md` holds the closed periods' entries (Optional Content, **Decisions**).
+- `history.md`: Done work — completed backlog rows, and the prose of closed lines and milestones (`Complete.md`, step 3).
 - `design.md`: The architectural design for the project (see `Design.md`).
 - `roadmap.md`: The project's lines — its designs, done, active and still to come — and what each needs before it starts (see `Roadmap.md`).
 - `phases/`: One flat file per phase this project owns (see `Phase.md`).
@@ -60,14 +62,34 @@ Every project record must include:
 ## Optional Content
 
 - **Roadmap** — the project's lines in `roadmap.md` (see `Roadmap.md`), linked beside the designs; kept when the project has more than one design or names work before designing it.
-- **Backlog** — a list of Work Item IDs associated with this project and their current status.
-- **Phases** — the phases this project owns, each a record under `phases/` (see `Phase.md`), with their declared status. Membership is derived from the work items' own `phase` fields, never listed here as authority.
+- **Backlog** — an index of the project's open work items: one row each, holding the ID with its link, the title, what it depends on, and a status of one word with its date. The narrative of a row — findings, measurements, commits — lives in the work item's own artifacts and in any decision entry it produced, where a reader of the row follows the link. A completed row moves to `history.md` (`Complete.md`, step 3).
+- **Phases** — the phases this project owns that are not yet closed, each a record under `phases/` (see `Phase.md`), with their declared status; a closed phase's row moves to `history.md` at its close. Membership is derived from the work items' own `phase` fields, never listed here as authority.
 - **Runbooks** — the operations this project repeats, each a record under `runbooks/` (see
   `Runbook.md`), with its **Last executed** date. Work items that verify live run these rather than
   re-deriving the procedure.
-- **Decisions** — dated, append-only decision entries. Settled decisions recorded in a project
-  doc follow the Decision Records convention in `Design.md`: supersede by appending a new dated
-  entry that names what it replaces and why — never by rewriting the stamped original.
+- **Decisions** — dated, append-only decision entries in `decisions.md`, following the Decision
+  Records convention in `Design.md`: supersede by appending a new dated entry that names what it
+  replaces and why — never by rewriting the stamped original. A new entry always goes in
+  `decisions.md` and names the work item it came from, if any; one that supersedes an entry already
+  moved names it by date and file. At each phase or milestone close the closed period's entries move
+  whole, in order, to the end of the newest `decisions-history` file (`Phase.md`, Close); between
+  closes, any project moves its oldest entries the same way when `decisions.md` would outgrow one
+  read.
+  `project.md` keeps a **Standing decisions** list: one line per decision still in force, stating it
+  with its date and linking to the file that holds its entry. A new decision adds its line, and a
+  superseding entry replaces the line of the decision it supersedes, restating whatever part of the
+  earlier decision still stands, so the list is the current view and the logs are the record.
+
+## Size
+
+`project.md` fits in one read — at most 80,000 bytes — so a session reads it whole before it acts. Open work,
+standing decisions and open owner questions stay; the record of what happened moves to
+`decisions.md`, `decisions-history.md` and `history.md` as the steps above say, each created when
+first needed and linked from `project.md`. A record over the
+size is migrated by moving text whole, never by summarising an entry in place. Every file a session
+opens is read whole and kept within the same size: a move that would take a history log past it goes
+whole into a new numbered successor (`decisions-history-2.md`, `history-2.md`), never split across
+the two, and the earlier file gains one added last line linking to the successor.
 
 ## Procedure
 
