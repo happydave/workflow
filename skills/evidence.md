@@ -121,6 +121,14 @@ A surprising number from a changed build is compared against the unchanged build
 machine, before it is attributed to anything. Without that control run, "the change made it worse"
 and "it was always this bad" are indistinguishable — and both mistakes have been published.
 
+### Keep Evidence a Later Step Reads Out of `/tmp`
+A baseline, disassembly, capture or log that a later step or work item will read is written, or
+copied in the step that makes it, to the work item's folder when it is small enough to commit, or
+else to the project's data area; the artifact that cites it names the path and its host. `/tmp` and a
+session scratchpad are cleared at a reboot, and the source the evidence was made from may change
+before the later step runs, as when an update replaces the binary a baseline was taken from.
+Source: WIs 2149, 2620.
+
 ### A Failure That Outlives Its Recovery Time Is Not Contention
 Contention clears at the rate the system retries. A failure that persists for many multiples of its
 expected recovery time has a cause a retry cannot reach, so read the counters — attempts, successes,
