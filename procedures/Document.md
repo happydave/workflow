@@ -21,7 +21,8 @@ This action can apply to a single work item's scope or to the project as a whole
 Before checking documentation surfaces, identify which documentation guidelines apply to this project:
 
 - Look at the `plan.md` for this work item. The plan's **Applicable Guidelines** section lists which `skills/` documents apply, including documentation-specific guidelines such as `skills/markdown.md`.
-- If `plan.md` does not exist, or if it exists but is missing the **Applicable Guidelines** section, **stop immediately** and inform the requester: the plan is missing or incomplete. Do not proceed with the Document action until a valid plan with an Applicable Guidelines section is provided.
+- If the work item's procedure requires a plan (`Plan.md` → `Code.md`) and `plan.md` does not exist, or exists but is missing the **Applicable Guidelines** section, **stop immediately** and inform the requester: the plan is missing or incomplete. Do not proceed with the Document action until a valid plan with an Applicable Guidelines section is provided.
+- If the work item's procedure produces no plan (`Discover.md`, `WebResearch.md`), `skills/markdown.md` is the applicable guideline, and steps 2–5 run over the documents and project records the item wrote or edited. The item's own document (`discover.md`, the research archive) stands where the code would as the source of truth, and the records that summarise it are corrected to agree with it. A recorded decision that disagrees with it is reported to the requester, never edited (WIs 2204, 2671, 2674, 2680, 2681, 2684, 2707).
 
 Read each applicable documentation guideline. These guidelines define the verification steps — the build and test procedures — for documentation artifacts. For example, `skills/markdown.md` defines link validation, structure rules, and other format-specific checks that apply to Markdown documents. Other documentation guidelines may define analogous checks for their respective formats.
 
