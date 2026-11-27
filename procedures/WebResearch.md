@@ -56,7 +56,8 @@ Do NOT use WebResearch for:
 
 **Consult the codex first.** Before commissioning new research, search the codex tenant of the
 lore vault (the lore repository the site overlay names — `lore search`/`resolve` from its
-root, e.g. `go run ./cmd/lore search --vault universes --universe codex <term>`; registering
+root, e.g. `lore search --vault universes --universe codex <term>`, or `go run ./cmd/lore search`
+with the same arguments where no `lore` binary is on the `PATH`; registering
 `lore mcp` to make this one call is an **owner step**, not one a session performs) for existing
 claims on the subject. A hit enters the brief's context capsule as a **prior finding, with its
 confidence, scope, and edition** ("codex, ed. N") — it eliminates or sharpens questions; it does
