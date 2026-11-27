@@ -50,7 +50,7 @@ Three optional fields are defined:
 - `phase` — the phase this work item belongs to (see `Phase.md`): a bare slug resolved against this work item's `project`, or `<owner>/<slug>` for a phase owned by another project. A work item with `project: none` must use the qualified form. At most one phase per work item; a work item that plausibly serves two joins the earlier one. The value must name a phase record that exists. The work item's own frontmatter is the only authoritative statement of its phase membership — no list in a phase record or project document overrides it.
 
 - `blocked_by` — the work items this one cannot start before, as an ID or a list of IDs (`blocked_by: [1149, 1150]`); a folder name where an ID is not unique in the tree. The item is blocked while any item it names is open, so nothing needs removing when they complete; retiring one updates it (`Retire.md`).
-- `gate` — `human` when the item's next step is the owner's (a decision, a manual check, a play session). The body says what the owner is asked, with a recommendation (`AGENTS.md`). The session that records the owner's answer removes the field.
+- `gate` — `human` when the item's next step is the owner's (a decision, a manual check, a play session) — never the owner's review of a reflection (`Reflect.md` step 4). The body says what the owner is asked, with a recommendation (`AGENTS.md`). The session that records the owner's answer removes the field.
 
 Retiring adds `superseded_by` and `resolution` (`Retire.md`).
 

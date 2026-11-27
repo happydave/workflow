@@ -56,9 +56,11 @@ Avoid vague recommendations. "Improve documentation" is not actionable. "Add an 
 
 A recommendation that changes the workflow repo — a procedure, a skill, a directive, or a new work item against it — is made for a problem experienced repeatedly: the same root cause, in any project, in this work item and in at least one earlier one, found by searching earlier reflections under `docs/pending/` and `docs/archive/` and named by work item ID; or once, when the occurrence caused a loss (data, a host, published content). Where an earlier reflection shows a rule already covers the problem, the recommendation goes to that rule or to its application, not beside it. A first occurrence stays in step 2, and a reflection that found no earlier one says what it searched for. Recommendations to the plan, the project's docs, or its tooling carry no such bar. Source: WI 1878.
 
-### 4. Human Review
+### 4. Owner Review
 
-The human reviews the reflection and decides which recommendations to act on. Not every recommendation warrants a change — some may be one-off issues not worth codifying.
+The owner reviews the reflection after the work item is complete and decides which recommendations to act on. Not every recommendation warrants a change — some may be one-off issues not worth codifying.
+
+The review is never a gate. It is not a `gate: human`, a held step, or a reason to leave the work item open: once `reflect.md` is written, the pipeline continues to Git Commit and Complete, and the completion report carries the recommendations that need the owner's word (`Complete.md` step 4). Applying one waits for that word and is new work, recorded by whatever item takes it up. A runbook correction step 2 confirms is this item's own work, done before Reflect, not a recommendation. Source: WIs 2759, 2787; the owner, 2026-11-26 and 2026-11-27.
 
 ## Guidance
 

@@ -9,7 +9,7 @@ Completion is the logical end of the active workflow. It ensures that the state 
 ## When to Complete
 
 - All implementation and documentation work for the work item has been verified complete.
-- A Reflect action (if executed) has been finalized.
+- A Reflect action (if executed) is written. The owner's review of it is not awaited (`Reflect.md` step 4).
 - The work item meets all acceptance criteria defined in `workitem.md` and `plan.md`.
 
 Complete is NOT appropriate when:
@@ -54,3 +54,10 @@ If the work item declares a `phase` and this completion leaves that phase with n
 say so in the completion report and point at the Close step of `Phase.md`. **Do not close the
 phase from here**: a phase may carry exit criteria beyond membership, and closing it is its own
 gated step.
+
+### 4. Report
+
+The completion report, made after the status is recorded, lists each reflection recommendation the
+owner has not yet ruled on, one line each with the option recommended (`AGENTS.md`), or says there is
+none. A recommendation already filed as a work item is named by its ID. The owner reviews the
+reflection from this list, after the item is complete (`Reflect.md` step 4).
