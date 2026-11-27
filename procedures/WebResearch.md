@@ -83,7 +83,9 @@ Structure, in order (see the storage section above for worked examples):
 
 1. **Header** (above a horizontal rule; ours, not part of the prompt): round number, transport
    (researcher subagent or external session), generated date, the exact paste-destination path
-   for the reply, and where the capsule's facts about our system were checked: the files read and each run's command and what it showed. Then the rule — everything below it is the prompt, one select-to-end copy.
+   for the reply, and where the capsule's facts about our system were checked: the files read,
+   each search and what it covered, and each run's command and what it showed. Then the rule —
+   everything below it is the prompt, one select-to-end copy.
 2. **Opener** — a polite, complete request ("Please provide a thorough, current (<month year>)
    research pass on **<subject>** …"), never a bare imperative, plus an instruction to research
    fresh rather than rely on trained knowledge.
@@ -95,6 +97,21 @@ Structure, in order (see the storage section above for worked examples):
    system — its numbers, limits, structure and current behaviour — is taken from the code under `Plan.md`'s open-and-verify, not paraphrased from work
    items or notes, and the header names the files and runs it came from: a wrong fact here steers
    every researcher toward what we already have. Source: WIs 2130, 2142.
+   - **A claim that our system lacks something** is a comfortable claim (`skills/evidence.md`).
+     Before the brief is sent, search widely enough to find the thing in every form it can take —
+     an item, a world object, a data file, a generated feature — and name the search in the
+     header. A prior round's "found none" enters the capsule as that round's finding, an
+     `[INFERENCE]` from absence, not as a fact. Source: WIs 2694, 2707; earlier capsule-fact
+     errors in WIs 2130, 2284, 2518, 2680, 2681, 2683.
+   - **A tool or dependency of ours that a question touches** is named with its exact version, read
+     where the pin lives — a manifest, a lockfile, or the document that records an unmanaged
+     binary — and the question asks the researcher to answer for that version. Where only a range
+     is declared and nothing resolves it, the capsule gives the range and says so. Source: WI 2707,
+     after the capsule-fact errors of WIs 2130, 2284, 2518, 2564, 2680, 2681, 2683, 2694.
+   - **A generator or model pipeline whose code or graph we hold** is described by the components it
+     loads, listed from that loader or graph, each with the revision it is pinned to or a note that
+     none is; the header names the file. §3 asks the researcher for each one's licence and
+     training data. Source: WIs 1002, 2792.
 4. **The decisions this research informs** — one line each.
 5. **Questions** — each with its working hypothesis.
 6. **Out of scope** — including what is deliberately left to local spikes (`Spike.md`) or other rounds.
@@ -106,6 +123,11 @@ Structure, in order (see the storage section above for worked examples):
 - **Primary sources** for anything license/pricing/ToS/status; quote **short operative fragments**
   with links to the full text (not long verbatim passages); if a page is inaccessible, say so
   rather than silently substituting a secondary source.
+- **A model's or generator's licence** covers every component its code or graph loads: base
+  weights, text or image encoders, adapters, VAEs, LoRAs. List them from the loading code or graph,
+  starting from the brief's list where it gives one, not from the model card, and give each one's
+  licence and training data, naming the revision read. A vendor's commercial-use grant covers what
+  that vendor trained, not what its pipeline loads.
 - **Link every load-bearing claim.**
 - **Labels are two-dimensional** — confidence × recency, inline:
   - Confidence: `[CONFIRMED]` (primary source), `[VENDOR-CLAIM]` (vendor marketing — a ceiling),
