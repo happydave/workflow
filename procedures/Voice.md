@@ -11,8 +11,9 @@ applies.
 
 ## When
 
-After `test.md` exists and before Document, for every work item. The step is never skipped: when
-nothing in scope was added or changed, the artifact is one line.
+After `test.md` exists and before Document, for every work item; a `WorkflowChange.md` run takes it
+over its draft, before its Gates. The step is never skipped: when nothing in scope was added or
+changed, the artifact is one line.
 
 ## Procedure
 

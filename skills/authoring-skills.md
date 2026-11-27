@@ -42,6 +42,7 @@ skills — not discipline-enforcing gates.
 
 ## Verify before done (required)
 
+In the workflow repo, `WorkflowChange.md`'s Application test governs, by tier. Elsewhere:
 **Application-test with a fresh subagent:** give it *only* the skill + a realistic task; confirm it produces
 the right result **and** ask it to surface gaps. Choose a task that makes the skill's own quality bars
 (evidence rules, output conventions, thresholds) load-bearing — a task the agent can complete while

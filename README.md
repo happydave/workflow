@@ -40,7 +40,9 @@ The agent reads `AGENTS.md` at the start of each session and consults the refere
 
 **Quick chore:** SideQuest (single execution + audit doc, no planning phase) → Git Commit → Complete
 
-**Adopt (material crossing a boundary, either direction):** Work Item → Inventory → Filter + confirmed redaction list → Execute → Review (fidelity, leak gate, coherence, fit) → Git Commit → Complete, in one `adopt.md`
+**Adopt (material crossing a boundary, either direction):** Work Item → Inventory → Filter + confirmed redaction list → Execute → Review (fidelity, leak gate, coherence, fit) → Git Commit → Complete, in one `adopt.md` (with a `workflowchange.md` in this repo)
+
+**Workflow change (any change to this repo; an adoption or a code change keeps its own record beside it):** Work Item + tier → (Plan → Plan Review, procedure tier) → Draft → Voice → Gates → Independent review → Application test (A/B for a rule or a restructure) → Git Commit → Complete, in one `workflowchange.md`
 
 **Bug fix:** BugReport → Investigate (if diagnosis needed) → Plan → the work item pipeline
 

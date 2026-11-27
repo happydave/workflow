@@ -27,7 +27,7 @@ Check the work item folder for required artifacts:
 - [ ] `reflect.md` — should be present for non-trivial work items.
 - [ ] `voice.md` — must be present; one line, `Nothing to trim.`, when the work item added nothing in scope.
 
-A single-artifact procedure's document (`sidequest.md`, `spike.md`, `adopt.md`) stands in for all three, here and under *When to Complete*.
+A single-artifact procedure's document (`sidequest.md`, `spike.md`, `adopt.md`, and `workflowchange.md` in a folder with no `code.md`) stands in for all three, here and under *When to Complete*.
 
 ### 2. Update Status
 

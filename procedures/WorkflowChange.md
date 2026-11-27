@@ -3,69 +3,186 @@
 ## Intent
 
 The workflow repo is public and authoritative: a change to it is published to strangers and obeyed
-by every later session. So every change to it passes one gate set before `GitCommit.md`, whichever
-pipeline carries it — `SideQuest.md`, `Plan.md` → `Code.md`, or `Adopt.md`. This is a gate, not a
-pipeline; the carrying procedure says where it runs and which artifact records it.
+by every later session. So every change to it runs this pipeline, recorded in one
+`workflowchange.md` beside `workitem.md`: an independent reader checks it, and a behavioural rule
+is tested against the text it replaces.
+
+Two kinds of work item carry other records beside it. An adoption into the workflow repo keeps
+`Adopt.md`'s inventory, redaction list, Fidelity and Fit in `adopt.md`, its Execute standing for the
+Draft, and runs every other step here at the highest tier among its take rows, voicing only its
+connective text and replacements, never source prose. A work item that also changes code — a
+project's, or the repo's own tooling — takes the code through the Work Item pipeline (`AGENTS.md`)
+to its Voice, which serves here too, and then runs this procedure from the Gates on over the whole
+workflow-repo diff, code included. In both, this procedure's commit step makes the workflow-repo
+commit, the item's own pipeline completes it, and its later steps leave the committed text to this
+procedure: an edit to it re-enters here.
 
 ## Inputs
 
-- The staged diff (`git diff --cached`), staged by path.
-- **The site term list** — `tickets/site/redaction.txt` in the site overlay: one extended regular
-  expression per line, `#` comments allowed, naming every identifier that must not be published
-  (addresses, hostnames, accounts, home paths, the private forge, site-specific products). A missing
-  list fails the leak gate; absence never reads as a pass.
+- The staged diff (`git diff --cached`), this change's paths staged by path.
+- **The base** — the commit the change starts from.
+- **The site term list** — `redaction.txt` in the site overlay: one extended regular expression per
+  line, `#` comments allowed, naming every identifier that must not be published (addresses,
+  hostnames, accounts, home paths, the private forge, site-specific products). A missing list fails
+  the leak gate; absence never reads as a pass. An adoption's leak gate reads its confirmed
+  redaction list with the site term list appended (`Adopt.md` step 5), at every run.
+
+A merge runs this procedure over what the merge itself writes, its conflict resolutions; a revert
+runs at the tier of the change it reverts.
 
 ## Procedure
 
-### 1. Filter
+Steps are cited by name. **Re-entry:** a fix's own new prose is voiced as it is written; an edit
+after the Gates repeats them; an edit that adds or changes a rule also repeats the Independent
+review and, at the rule or procedure tier, the Application test's new-text arm. A reworked test
+scenario re-runs every arm.
 
-Every hunk is generic or it moves. Generic means true at any site running this framework. A hunk
-that names a host, address, account, home path, realm, private forge, internal tool, or a site's
-own project is site-specific: rewrite it as a **role reference** — the private forge, the realm
-hosts, the tickets repo, the ops persona, the site knowledge store — and put the value in the site
-overlay (`tickets/site/`, whose `AGENTS.md` maps roles to values). Provenance may cite a work item
-number; it may not cite a host. The term list is the authority for what *may not* cross; the
-filter is the judgement for what *should not*.
+### Work item and tier
 
-### 2. Review
+Create or open `workitem.md` (`WorkItem.md`) and record the tier with a one-line reason, taking the
+higher tier when in doubt or when the author and the reviewer disagree:
 
-Five dimensions, run in-session; each result is recorded, and a failed dimension returns to the
-edit with the whole set repeated afterwards.
+- **Wording** — no rule's effect changes: a typo, a reworded sentence with the same meaning, an
+  index line describing a file, a Source line, a passage moved whole that stays inside the same
+  step or stays outside every step, a non-normative document (knowledge, design notes) that
+  changes no rule.
+- **Rule** — adds, removes or changes what a session must, may or may not do, a change to the
+  repo's tooling that changes what a session sees or must do included.
+- **Procedure** — adds or removes a procedure, skill, agent or pipeline, changes a pipeline line in
+  `AGENTS.md`, or reorders or restructures a procedure's steps, a passage moved into, out of or
+  between steps included.
 
-- **Leak gate** — the term list over the **added** lines of the staged diff, output pasted, must
-  be empty. Removed lines are excluded on purpose: deleting a leaked term is the cleanup, and a gate
+A tier raised later re-runs the Independent review and every step the new tier adds or changes.
+
+### Plan and Plan Review
+
+Procedure tier only: `plan.md` (`Plan.md`) and `planreview.md` (`PlanReview.md`) before the draft.
+
+### Draft
+
+Make the change. Every hunk is generic or it moves. Generic means true at any site running this
+framework. A hunk that names a host, address, account, home path, realm, private forge, internal
+tool, or a site's own project is site-specific: rewrite it as a **role reference** — the private
+forge, the realm hosts, the tickets repo, the ops persona, the site knowledge store — and put the
+value in the site overlay (`tickets/site/`, whose `AGENTS.md` maps roles to values). Provenance may
+cite a work item number; it may not cite a host. The term list is the authority for what *may not*
+cross; this step's filter is the judgement for what *should not*.
+
+### Voice
+
+`Voice.md` over the draft, before the Gates, so the review and the test read the voiced text; a
+passage moved unchanged is left as it was. Its record is the Voice section of `workflowchange.md`,
+and its build-gate rerun is the Gates step.
+
+### Gates
+
+Each result is recorded; a failed gate returns to the Draft, with the whole set repeated afterwards.
+
+- **Leak gate** — the term list over the **added** lines of the staged diff, output pasted, must be
+  empty. Removed lines are excluded on purpose: deleting a leaked term is the cleanup, and a gate
   that reads removals fails the change that fixes the leak. The `+++` file headers are excluded so
-  a file name cannot trip it.
+  a file name cannot trip it. `<term-list>` is the overlay's `redaction.txt` by its full path. The
+  pass is exit status 1 with no output; status 2 is an unreadable list, a failure, since its empty
+  output looks like a pass.
 
   ```sh
-  git diff --cached -U0 | grep -E '^\+' | grep -vE '^\+\+\+ ' | grep -nE -f tickets/site/redaction.txt
+  git diff --cached -U0 | grep -E '^\+' | grep -vE '^\+\+\+ ' | grep -nE -f <term-list>; echo "exit $?"
   ```
 
 - **Coherence** — `skills/markdown.md` build gates on every touched document (links resolve,
   structure holds), `internal/dupcheck.py` over them, an index line in `AGENTS.md` for every new
   procedure, skill, knowledge, or agent file, a pipeline line in `AGENTS.md` and `README.md` for
-  every new pipeline, the merge union check whenever content is consolidated, and — when the change
-  removes or moves a file — a search of the tree for the old path, which the term list cannot see.
+  every new pipeline, the merge union check whenever content is consolidated, and a search of the
+  tree for every citation the change breaks — the old path of a removed or moved file, the old name
+  or number of a renamed, renumbered or removed step or section — which no link check can see.
 - **Form** — per `internal/DESIGN.md` and `skills/authoring-skills.md`: directive, not narrative;
   positive framing; provenance as one Source line; a procedure describes its own step and does not
   restate the broader workflow; procedures and skills aim under 100 lines, and one that lands over
   states its count and why.
-- **Application test** — a new or changed procedure or skill is exercised before it is committed:
-  by a live run in the same work item, or by a fresh subagent given only the document and a
-  realistic task that makes its rules load-bearing. Record which, and what it found. A correctness
-  gap found here is fixed and the set repeated.
 - **Fit** — the change contradicts no directive in `AGENTS.md` and no existing procedure; where it
-  supersedes one, the superseded text is removed in the same change. One authority per rule.
+  supersedes one, the superseded text, and any restatement of it anywhere in the repo, is changed in
+  the same change. One authority per rule.
+- **Plan** — at the procedure tier, every requirement of `plan.md` ticked against the draft;
+  recorded as not applicable at the others.
 
-### 3. Record
+### Independent review
 
-Write each dimension's result under a **Workflow change gates** heading in the carrying artifact:
-`sidequest.md`, `adopt.md`, or `codereview.md`. The leak gate entry carries the command and its
-output. The commit follows only when all five are recorded as passed.
+Every tier. A fresh agent with no context from the authoring session reviews the change: it may
+read and search the workflow repo freely, edits nothing, and is not given the work item's other
+artifacts. Its brief (`Dispatch.md`, `briefs/workflowchange-review-<round>-brief.md`) holds the
+work item, the staged diff and the touched documents to read whole, and asks: does the change do
+what the work item asks; does it contradict a directive or procedure, or leave a superseded rule
+standing anywhere in the repo; can a sentence be read two ways; is there a case it should govern and
+does not; is the tier right. It reports to the dispatching session and holds read-only authority.
+
+Every finding quotes the line it rests on, by file and line; one without is re-asked once, then
+judged on the author's own check of its claim. Each is tagged Blocking — the change as committed
+would mislead a session — or Non-blocking. The author checks each against the file and records it
+**confirmed** (fixed, re-entry applied), **noted** (true, Non-blocking, left with the reason),
+**refuted** (with the text that refutes it, never on preference alone), or **open**. Up to three
+rounds; what remains after the third, a rule-changing fix made in it included, is open. The mode is
+`external`, or `self-applied` only when no fresh agent can be started, with the reason (`AGENTS.md`,
+*A review is never skipped for want of a reviewer*).
+
+### Application test
+
+- **Wording** — none; the review's tier question checks the tier.
+- **Rule** — the A/B test. A scenario that makes the rule load-bearing, built from the failure the
+  work item cites when it cites one, whose outcome is one observable the run's answer states (a
+  field set or not, a step run or skipped, a line that requires it or none). Arm A gets the touched
+  documents as they stand at the base, arm B as this change stages them; the prompt is identical and
+  also names the documents the touched ones cite; each run is a fresh agent told nothing about the
+  change; at least two runs per arm. Each arm sees only its own version, including what the harness
+  loads into every agent, which can be a copy taken before the edit as well as after it: run arm A
+  before the edit reaches the tree that harness reads — as early as the Work item step — or from a
+  base checkout only when every document it loads comes from there, and record any exposure, a
+  re-run after the edit included, as a limit on the result. B passes when every B run gives the
+  required outcome. **Any** A run that gives it is a finding: rework the scenario so the rule
+  decides the outcome, or record that it does not and hold keep-or-drop for the owner.
+- **Procedure** — the A/B test as for a rule where the change replaces or restructures existing
+  text, arm A being what carried such work before; a restructure meant to keep behaviour requires
+  the old outcome, and a B run that departs from it is the finding. A procedure, skill, agent or
+  pipeline whose text replaces none runs one arm, at least two runs, each a live run before the
+  commit or a fresh agent given the documents and a realistic task that makes their rules
+  load-bearing.
+- **No fresh agent** — the author runs the arms on paper, recorded as self-applied.
+
+Every new-text run also reports the gaps and ambiguities it met; a correctness gap is fixed and
+re-entry applied. One brief per prompt, `briefs/workflowchange-test-<n>-brief.md`, naming its arms;
+results are recorded as required-of-total per arm.
+
+### Commit and complete
+
+The commit follows only when every step is recorded as passed. An open finding or a keep-or-drop
+hold blocks it: the work item takes `gate: human` with the question and a recommendation
+(`WorkItem.md`). Run the leak gate again over the final staged diff, edit nothing after it, and
+commit the workflow repo by path (`GitCommit.md`). Then complete the work item (`Complete.md`) and
+commit the tickets repo; the completion report names a self-applied review or test, or an exposed
+arm A. Tickets-repo artifacts may be committed on sight before then.
+
+## The `workflowchange.md` Template
+
+```markdown
+# Workflow Change: <Work Item Title>
+
+**Tier:** <wording | rule | procedure> — <reason>
+
+## Voice
+## Gates
+- Leak gate (command + output) / Coherence / Form / Fit / Plan
+## Independent Review
+**Mode:** <external | self-applied — reason>  **Briefs:** <paths>
+| Round | Finding (file:line quoted) | Disposition |
+## Application Test
+| Brief | Arm | Runs | Required-of-total | Gaps found |
+## Audit Trail
+- `path`: <what changed and why>
+```
 
 ## Guidance
 
-- Run the leak gate over the whole tree (`git grep -nE -f <list> HEAD`) when the term list itself
-  changes: a new term is a claim about the tree, not only about this diff.
+- Run the leak gate over the whole tree (`git grep -nE -f <term-list> HEAD`) when the term list
+  itself changes: a new term is a claim about the tree, not only about this diff.
 - A site-specific fact that a generic procedure genuinely needs is a sign the procedure should
   name a role and let the overlay supply the value — not a reason to publish the value.
+- 188 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
