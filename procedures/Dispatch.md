@@ -27,7 +27,7 @@ Determine exactly which procedure is being dispatched (e.g., `Plan.md`, `Code.md
 The Dispatcher SHALL determine the minimum necessary files required for the task. This typically includes:
 - The authoritative **Procedure** (`procedures/Plan.md`, etc.).
 - The **Work Item** (`workitem.md`).
-- The **Project** or **Design** (if applicable).
+- The **Project** or **Design** (if applicable): a project's `project.md` together with every `decisions-standing` file it has.
 - Relevant **Code** or **Config** files (provide full absolute paths).
 - Any **Guidelines** (`skills/go.md`, etc.) that apply to the task.
 

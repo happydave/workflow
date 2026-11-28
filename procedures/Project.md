@@ -19,6 +19,7 @@ Projects are documented in a central location (e.g., a `tickets` repository), no
 
 - `decisions.md`: The decision log of the open period, since the last phase or milestone close; `decisions-history.md` holds the closed periods' entries (Optional Content, **Decisions**).
 - `history.md`: Done work — completed backlog rows, and the prose of closed lines and milestones (`Complete.md`, step 3).
+- `decisions-standing.md` and its numbered successors: The Standing decisions list, once it has moved out of `project.md` (Optional Content, **Decisions**).
 - `design.md`: The architectural design for the project (see `Design.md`).
 - `roadmap.md`: The project's lines — its designs, done, active and still to come — and what each needs before it starts (see `Roadmap.md`).
 - `phases/`: One flat file per phase this project owns (see `Phase.md`).
@@ -74,21 +75,30 @@ Every project record must include:
   whole, in order, to the end of the newest `decisions-history` file (`Phase.md`, Close); between
   closes, any project moves its oldest entries the same way when `decisions.md` would outgrow one
   read.
-  `project.md` keeps a **Standing decisions** list: one line per decision still in force, stating it
+  The project keeps a **Standing decisions** list: one line per decision still in force, stating it
   with its date and linking to the file that holds its entry. A new decision adds its line, and a
   superseding entry replaces the line of the decision it supersedes, restating whatever part of the
-  earlier decision still stands, so the list is the current view and the logs are the record.
+  earlier decision still stands, so the list is the current view and the logs are the record. The
+  list may move whole, never summarised, out of `project.md` into `decisions-standing.md` beside it,
+  and must once `project.md`, with everything **Size** moves out already moved, would pass 80,000
+  bytes; once moved it stays there. `project.md` keeps the list's heading with one line under it
+  naming every standing file and saying each is read whole with this one, updated when a successor
+  opens. The standing files follow **Size**, their successor `decisions-standing-2.md`: a new line
+  goes in the newest file, and a replacing line that would take its file past the size goes there
+  too, the line it replaces removed from its file. The standing-authorization section (`MultiSession.md`,
+  *Artifact-Borne Authorization*) stays in `project.md`.
 
 ## Size
 
-`project.md` fits in one read — at most 80,000 bytes — so a session reads it whole before it acts. Open work,
-standing decisions and open owner questions stay; the record of what happened moves to
+`project.md` fits in one read — at most 80,000 bytes — so a session reads it whole before it acts,
+with every `decisions-standing` file where the list has moved out (**Decisions**). Open work, standing
+decisions and open owner questions stay in that read; the record of what happened moves to
 `decisions.md`, `decisions-history.md` and `history.md` as the steps above say, each created when
-first needed and linked from `project.md`. A record over the
-size is migrated by moving text whole, never by summarising an entry in place. Every file a session
-opens is read whole and kept within the same size: a move that would take a history log past it goes
-whole into a new numbered successor (`decisions-history-2.md`, `history-2.md`), never split across
-the two, and the earlier file gains one added last line linking to the successor.
+first needed and linked from `project.md`. A record over the size is migrated by moving text whole,
+never by summarising an entry in place. Every file a session opens is read whole and kept within the
+same size, each on its own: a move that would take a history log past it goes whole into a new
+numbered successor (`decisions-history-2.md`, `history-2.md`), never split across the two, and the
+earlier file gains one added last line linking to the successor.
 
 ## Procedure
 
