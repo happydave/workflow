@@ -30,6 +30,10 @@ different rows is split, each claim tested on its own row.
   capture is recorded beside the fake. A fake written from what the code expects passes the code's own
   mistakes: one accepted every argument; another answered a query on an empty server with nothing,
   where the tool printed an error and exited 1.
+- **A double that relays to a real program confines it.** It refuses every destination and every
+  path it would write or remove outside the directories the test created, and replaces the program's
+  own reach with one that fails, so a negative control that breaks the code's choice of target
+  reaches nothing (`knowledge/negative-controls.md`, its table and the worked case it cites).
 - A test in the gate finishes in minutes, on the stack as shipped; a harness that assumes one host's
   tuning fails on the next. Anything longer is a batch, run by its runbook, not by the gate.
 
@@ -90,4 +94,4 @@ waitUntil(t, 10*time.Second, func() bool { // wait: past the baseline, bounded
 - Never retry on failure, and never raise a timeout to pass: both hide the defect the flake is
   reporting.
 
-Source: WIs 1205, 1273, 1293, 1308, 1488, 1498, 1500, 1533, 1565, 1570, 1661, 1699, 1707, 2559, 2560.
+Source: WIs 1205, 1273, 1293, 1308, 1488, 1498, 1500, 1533, 1565, 1570, 1661, 1699, 1707, 1947, 2559, 2560.

@@ -83,7 +83,8 @@ For each control run here:
 - express the break so the artifact still builds — flip the whole condition, assign the zero
   value, discard the result, return early (`skills/go.md` for Go) — and verify it applied before
   reading the result; a guard's control runs only the predicate's tests and the tests that hand
-  the operation arguments they created;
+  the operation arguments they created; a control through a double that relays to a real program
+  runs only after the double confines it (`knowledge/negative-controls.md`, its table);
 - read which cases failed, not only that something did: the tripped assertion is the one that
   targets the behavior, or the behavior has no proven coverage;
 - run a control a wrong implementation could pass by chance — a choice among waiters, a race, a
