@@ -35,7 +35,7 @@ Project Assessment fills the gap between PlanReview (pre-implementation, single 
 Identify and read:
 - The project document (`project.md`) for the named project, with its decision logs and history (`decisions.md`, `decisions-history.md`, `history.md` and their numbered successors) where they exist.
 - All design documents referenced by or co-located with the project document.
-- All work items associated with the project, in any state (pending, active, complete, archived, on hold).
+- All work items associated with the project, in any state (pending, active, complete, archived, on hold), across `docs/pending/`, `docs/hold/` and `docs/archive/`.
 - All phase records under the project's `phases/` folder (`Phase.md`), together with the work items that declare each phase, including declarers from other projects.
 
 If the project document does not exist, stop immediately. Status = **Deferred**. Note which artifact could not be located.

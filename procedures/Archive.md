@@ -18,7 +18,7 @@ Archive is NOT appropriate when:
 
 ## Roles & Responsibilities
 
-**Reviewer** — verifies the terminal status and executes the folder move.
+**Reviewer** — verifies the terminal status, executes the folder move, and repoints the item's history links.
 
 ## Procedure
 
@@ -28,7 +28,7 @@ Read the `Status` field in `workitem.md`. If it is not terminal (When to Archive
 
 ### 2. Execute Move
 
-Move the entire work item folder from `docs/pending/` to `docs/archive/`. Individual files must not be copied or moved separately — the entire folder moves together.
+Move the entire work item folder from `docs/pending/` to `docs/archive/`. Individual files must not be copied or moved separately — the entire folder moves together. In the same step, repoint every link to the item's folder in its project's `history.md`, and in any numbered successor, so each resolves under `docs/archive/`.
 
 ## Guidance
 

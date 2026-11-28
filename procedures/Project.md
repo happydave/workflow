@@ -24,7 +24,6 @@ Projects are documented in a central location (e.g., a `tickets` repository), no
 - `phases/`: One flat file per phase this project owns (see `Phase.md`).
 - `runbooks/`: One file per operational procedure the project repeats — deploy to an environment,
   live test, rollback (see `Runbook.md`).
-- `archive/`: A folder where completed work items associated with this project are moved.
 
 A project whose output must never leave the host it is made on — derived from material licensed for
 local use but not redistribution, say — takes the slug prefix `sandbox-` on the owner's decision, and
