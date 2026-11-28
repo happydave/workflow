@@ -37,10 +37,14 @@ owes only these.
 ### Run them one at a time
 
 - **Start from a committed tree and restore to it between controls** — a combined break is one
-  control. `git status` shows the tree clean before the first control, because a break restored by
-  checkout reverts every uncommitted edit in its file (WI 1828); a test fixed during this step is
-  committed before the next control, so the next restore keeps it. After the last control, a diff
-  against that commit shows nothing: a control left applied forges every result after it.
+  control. `git status` shows the tree clean before the first control. A test fixed during this step
+  is committed before the next control, and the last such commit is the one the final diff reads.
+  Before each break, copy every file it edits and record each copy's SHA-256; before restoring, see
+  a diff of each file against its copy show only the break, then restore from the copies and see
+  each hash match. A break restored by checkout reverts every uncommitted edit in its file (WI
+  1828), and a check against git's index gives a wrong answer when another session in a shared clone
+  changes that index (WI 2531). After the last control, a diff against that commit shows nothing: a
+  control left applied forges every result after it.
 - **Run with any compiled-code cache off** — for Python, `-B` with `__pycache__` removed; Go's
   caches key on content, so `-count=1` is enough there. A cache revalidated by timestamp and size
   runs the previous break after a same-size edit within the timestamp's resolution, while the

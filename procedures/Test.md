@@ -77,7 +77,8 @@ controls, how a result is read, and the record it keeps.
 For each control run here:
 
 - commit step 2's fixes and the review's test changes first, then start each control from that
-  commit and restore to it, with compiled-code caches off; when the last one is done, a diff
+  commit and restore to it from copies checked by hash (`knowledge/negative-controls.md`), with
+  compiled-code caches off; when the last one is done, a diff
   against that commit shows nothing;
 - express the break so the artifact still builds — flip the whole condition, assign the zero
   value, discard the result, return early (`skills/go.md` for Go) — and verify it applied before
