@@ -1,6 +1,6 @@
 ---
 name: docker
-description: Docker-based build environment patterns and container conventions
+description: Docker-based build environment patterns and container conventions, time-limited container runs included
 ---
 # Docker Build Environment Guidelines
 
@@ -87,6 +87,12 @@ clean:
 - Build output (compiled files, bundled artifacts) lands in the project directory on the host.
 - Dependency directories (e.g. `node_modules/`) are also written to the host via the mount so they persist across container runs and are visible to editor tooling (language servers, IntelliSense).
 
+## Time Limits on a Container
+- An application running as a container's PID 1 — Python, Node, a shell — ignores SIGTERM unless it installs its own handler, so a time limit on `docker run` or `podman run` that sends SIGTERM ends nothing. Run the container with `--init`, whose init passes the signal on to the application, and bound the client with a kill after the term as well (`timeout -k 10 180 podman run --init --name probe …`), so a client that does not exit cannot hold the limit open.
+- Name the container and remove it by that name after the run, whatever its exit (`podman rm -f probe`): a client killed by `timeout -k` leaves its container running. A name reused across runs is removed before the run as well, for a leftover from a run killed before its removal; runs that may overlap take distinct names instead, since removing a shared name ends a run still going.
+
+Source: WIs 2752, 2835.
+
 ## When NOT to Use Docker
 - **Git operations** — always run on the host.
 - **Go builds** — exempted per the Go toolchain exemption above.
@@ -103,5 +109,6 @@ The AI has full discretion over:
 - Shell used inside containers
 
 ## Usage
-Reference this file in feature plans when the project uses Docker-based builds.
+Reference this file in feature plans when the project uses Docker-based builds, or runs a container under a time limit.
 Follow these rules automatically unless a feature plan explicitly overrides them.
+114 lines, over the 100-line target: the runnable Dockerfile and Makefile examples.
