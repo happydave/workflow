@@ -45,6 +45,25 @@ owes only these.
   1828), and a check against git's index gives a wrong answer when another session in a shared clone
   changes that index (WI 2531). After the last control, a diff against that commit shows nothing: a
   control left applied forges every result after it.
+- **Bound every call a break could leave blocking, before the first control.** A test of a call that
+  can block or loop once the behavior under control is gone — a server that starts, a client that
+  waits for a callback, an argument loop whose exit the break removes — runs that call under its own
+  deadline, a small multiple of its normal run time and never under a few tens of milliseconds,
+  after which the case fails. A call in the test's own process runs in its own goroutine or thread
+  while the test waits on a timer, since a deadline the call never checks does not end it, and the
+  call it abandons must not be able to hold the process at exit: a daemon thread, a teardown that
+  does not wait on it, or the call moved into a child process; a function of a shell suite runs in a
+  backgrounded subshell, a child process; a child process gets a kill after the term (`timeout -k`,
+  or the kill a context-bound command makes, with its wait bounded too, since that kill reaches the
+  child and not a grandchild still holding its output, as with Go's `WaitDelay`), and a container
+  ends as `skills/docker.md`, *Time Limits on a Container*, says. A call whose blocking is the
+  outcome under test is outside this rule. The bound is in place before the first break: in the
+  commit a sweep or Test's controls start from, and in the working tree Code's break pass runs in.
+  The test makes a call the deadline abandoned or killed fail its case, its assertions that nothing
+  happened included, since those pass for nothing once the call was stopped; that failure counts as
+  the targeting assertion's own only where the stopped call is the one that assertion reads, and
+  otherwise the table's row *fails at an earlier assertion, or before any assertion runs* applies
+  (WIs 1310, 2524, 2835).
 - **Run with any compiled-code cache off** — for Python, `-B` with `__pycache__` removed; Go's
   caches key on content, so `-count=1` is enough there. A cache revalidated by timestamp and size
   runs the previous break after a same-size edit within the timestamp's resolution, while the
@@ -55,10 +74,13 @@ owes only these.
 - **Read which cases failed, not only that something did.** A break that fails more cases than
   expected, or fewer, has located a gap.
 - **A break that hangs or panics ends its test binary**, and no case after it in that binary ran.
-  Run controls with a timeout, read the log for the panic or the timeout's dump, and re-run each
-  case the break targets on its own (Go's `-run`, or the runner's equivalent) before reading which
-  cases failed. A targeted case that panics again on its own failed before any assertion (the row
-  *fails at an earlier assertion, or before any assertion runs*) (WI 1275).
+  Run controls with a timeout as a backstop to the per-call deadlines, read the log for the panic or
+  the timeout's dump, and re-run each case the break targets on its own (Go's `-run`, or the
+  runner's equivalent) before reading which cases failed. A targeted case that panics again on its
+  own failed before any assertion (the row *fails at an earlier assertion, or before any assertion
+  runs*) (WI 1275). `timeout` signals only its own process group, and a context-bound kill only its
+  direct child: a child that starts its own, under a nested `timeout` or `setsid`, outlives it, and
+  is bounded by its own limit or stopped by its recorded group (WIs 1947, 2858).
 - **Where a behavior is reached by more than one entry point**, say which of them the suite covered
   it at, whether the break failed something or nothing.
 - **Show the break is live** before reading a nil result as missing coverage: a temporary test that

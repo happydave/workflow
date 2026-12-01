@@ -71,11 +71,15 @@ A behavior outside this set is not controlled at Test and needs no row saying so
 Verifications** and **Edge Cases** — runs when the plan or the owner asks for it, on a
 hardening pass (`RapidIteration.md`), and on a work item that touches code whose defects stay
 silent until they are costly — consensus, replication, failover, durability. A sweep follows
-`knowledge/negative-controls.md`: how the set is planned, the restore and cache rules between
-controls, how a result is read, and the record it keeps.
+`knowledge/negative-controls.md`: how the set is planned, the deadline on a call a break could
+leave blocking, the restore and cache rules between controls, how a result is read, and the record
+it keeps.
 
 For each control run here:
 
+- bound every call a break could leave blocking under its own deadline, a test change committed with
+  step 2's fixes and the review's test changes (`knowledge/negative-controls.md`, *Bound every call
+  a break could leave blocking*);
 - commit step 2's fixes and the review's test changes first, then start each control from that
   commit and restore to it from copies checked by hash (`knowledge/negative-controls.md`), with
   compiled-code caches off; when the last one is done, a diff
@@ -122,3 +126,4 @@ All findings in `test.md` must be addressed:
 - **Negative Testing**: Always include test cases for invalid input, error states, and boundary conditions. **An assertion of absence must first establish the presence it qualifies** — a test that is satisfied when the thing it guards never happens at all passes while proving nothing. Assert that the value reaches the output, then assert how it appears there. This matters most for escaping, injection, redaction, and secret-scanning checks, where a vacuous test reads as security coverage: raji-local-mcp's reflected-input test asserts the hostile value is echoed at all *before* asserting that it is echoed escaped, and says so in a comment. The timing case is the same rule — when a test asserts that a disabled or detached component receives *nothing*, precede the assertion with a wait for the last event that was expected to arrive, otherwise the assertion can pass simply because it ran before anything was delivered. The converse shape is a content scan, which is scoped to the artifact's code rather than its prose, so a check cannot trip on documentation of itself. A scan's presence includes the input it read, as well as a planted hit its matcher finds. Before it reports no hit, it checks that each input is a regular file the runner can read, not only that the file exists: a scan run as an account that cannot read the file matches nothing and passes (WIs 2690, 2705).
 - **Evidence-Based**: Where possible, include logs, screenshots, or command output in `test.md`. Apply `skills/evidence.md`: report each result at the confidence the evidence supports, and remember that passing automated metrics does not verify a result until the artifact behind it is examined (a build that produces a file with the right shape can still produce the wrong file).
 - **No Guesswork**: If it's unclear how to test a specific component, refer back to the `Discover` procedure or ask the user for clarification.
+- 129 lines, over the 100-line target: step 3's negative controls carry the rules every control obeys.
