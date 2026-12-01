@@ -64,7 +64,7 @@ This repository is public and holds only generic procedure. Site-specific values
 - `rust.md` — Rust and Bevy conventions
 - `typescript.md` — TypeScript hub, with profiles for VS Code extensions and web apps
 - `live-stack-testing.md` — tests that drive a running multi-process system
-- `docker.md` — container-first build environment
+- `docker.md` — container-first build environment, and time limits on a container run
 - `kubernetes.md` — Helm chart verification, StatefulSet identity, throwaway kind clusters
 - `markdown.md` — quality gates for Markdown artifacts
 - `comments.md` — code comments, doc prose, and review replies: what to cut, what to keep
@@ -89,7 +89,7 @@ This repository is public and holds only generic procedure. Site-specific values
 **knowledge** — reference material, non-normative; the site overlay's `knowledge/` adds site facts
 - `tools/kind.md` — operating a kind cluster
 - `vscode-agent-registration.md` — registering agents for VS Code
-- `negative-controls.md` — how a full negative-control sweep runs, and the worked cases behind the rules
+- `negative-controls.md` — how a full negative-control sweep runs, the deadline on a test's call a break could leave blocking, and the worked cases behind the rules
 - `multi-session-cases.md` — the worked cases behind `MultiSession.md`
 
 ## Typical Pipelines
