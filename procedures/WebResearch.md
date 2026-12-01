@@ -113,6 +113,10 @@ Structure, in order (see the storage section above for worked examples):
      loads, listed from that loader or graph, each with the revision it is pinned to or a note that
      none is; the header names the file. §3 asks the researcher for each one's licence and
      training data. Source: WIs 1002, 2792.
+   - **A host this round's questions need that an earlier round could not reach**, in this series
+     or another, is named in the capsule with the transport and route that did reach it, or a note
+     that none did. Earlier archives' gaps sections record those hosts (§3). Source: WIs 1032,
+     1591, 2838.
 4. **The decisions this research informs** — one line each.
 5. **Questions** — each with its working hypothesis.
 6. **Out of scope** — including what is deliberately left to local spikes (`Spike.md`) or other rounds.
@@ -123,7 +127,9 @@ Structure, in order (see the storage section above for worked examples):
 
 - **Primary sources** for anything license/pricing/ToS/status; quote **short operative fragments**
   with links to the full text (not long verbatim passages); if a page is inaccessible, say so
-  rather than silently substituting a secondary source.
+  rather than silently substituting a secondary source. A host whose pages refuse is tried on its
+  public API where it has one, and is named in the gaps section with the route that reached it, or
+  that none did.
 - **A model's or generator's licence** covers every component its code or graph loads: base
   weights, text or image encoders, adapters, VAEs, LoRAs. List them from the loading code or graph,
   starting from the brief's list where it gives one, not from the model card, and give each one's
@@ -199,3 +205,5 @@ Persist the brief, then execute by transport:
   expect the researcher to say one pass cannot prove a negative, and treat it accordingly.
 - Volatile domains decay: stamp everything, and re-verify at the moment of adoption/integration,
   not just at research time.
+- 209 lines, over the 100-line target: the brief's structure, evidence standard and output shape
+  are sent inside every brief, so they are kept whole here.
