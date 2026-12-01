@@ -138,7 +138,11 @@ rounds; what remains after the third, a rule-changing fix made in it included, i
   base checkout only when every document it loads comes from there, and record any exposure, a
   re-run after the edit included, as a limit on the result. B passes when every B run gives the
   required outcome. **Any** A run that gives it is a finding: rework the scenario so the rule
-  decides the outcome, or record that it does not and hold keep-or-drop for the owner.
+  decides the outcome, or record that it does not and hold keep-or-drop for the owner. Where every A
+  run that gives it also names the base text's silence on the rule as a gap, record that pattern
+  beside the tally, and a hold's recommendation names it: those runs reached the outcome on
+  judgement the text did not require, and the owner rules on that pattern, not on the tally alone.
+  Source: WIs 2035, 2854.
 - **Procedure** — the A/B test as for a rule where the change replaces or restructures existing
   text, arm A being what carried such work before; a restructure meant to keep behaviour requires
   the old outcome, and a B run that departs from it is the finding. A procedure, skill, agent or
@@ -147,9 +151,10 @@ rounds; what remains after the third, a rule-changing fix made in it included, i
   load-bearing.
 - **No fresh agent** — the author runs the arms on paper, recorded as self-applied.
 
-Every new-text run also reports the gaps and ambiguities it met; a correctness gap is fixed and
-re-entry applied. One brief per prompt, `briefs/workflowchange-test-<n>-brief.md`, naming its arms;
-results are recorded as required-of-total per arm.
+Every run reports the gaps and ambiguities it met, the prompt being identical across arms; a
+correctness gap a new-text run reports is fixed and re-entry applied. One brief per prompt,
+`briefs/workflowchange-test-<n>-brief.md`, naming its arms; results are recorded as
+required-of-total per arm.
 
 ### Commit and complete
 
@@ -185,4 +190,4 @@ arm A. Tickets-repo artifacts may be committed on sight before then.
   itself changes: a new term is a claim about the tree, not only about this diff.
 - A site-specific fact that a generic procedure genuinely needs is a sign the procedure should
   name a role and let the overlay supply the value — not a reason to publish the value.
-- 188 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
+- 193 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
