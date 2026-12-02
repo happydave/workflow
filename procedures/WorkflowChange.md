@@ -78,6 +78,14 @@ and its build-gate rerun is the Gates step.
 
 Each result is recorded; a failed gate returns to the Draft, with the whole set repeated afterwards.
 
+- **Examples run** — every runnable command or code example the change adds or changes is run in a
+  throwaway directory, in a scratch shell or with the runner its language needs, under the shell
+  options the text says it runs with, such as `set -e`; the command and what it printed are
+  recorded, and the gate passes when each run does what the text around it says it does. A program
+  the example names that does not exist where it runs, a placeholder script among them, is a
+  stand-in the run creates; an example that would change a host, a remote or files outside that
+  directory runs against stand-ins the run created, or is recorded as not run, with the reason.
+  Source: WIs 2849, 2874.
 - **Leak gate** — the term list over the **added** lines of the staged diff, output pasted, must be
   empty. Removed lines are excluded on purpose: deleting a leaked term is the cleanup, and a gate
   that reads removals fails the change that fixes the leak. The `+++` file headers are excluded so
@@ -138,11 +146,16 @@ rounds; what remains after the third, a rule-changing fix made in it included, i
   base checkout only when every document it loads comes from there, and record any exposure, a
   re-run after the edit included, as a limit on the result. B passes when every B run gives the
   required outcome. **Any** A run that gives it is a finding: rework the scenario so the rule
-  decides the outcome, or record that it does not and hold keep-or-drop for the owner. Where every A
-  run that gives it also names the base text's silence on the rule as a gap, record that pattern
-  beside the tally, and a hold's recommendation names it: those runs reached the outcome on
-  judgement the text did not require, and the owner rules on that pattern, not on the tally alone.
-  Source: WIs 2035, 2854.
+  decides the outcome, or record that it does not and hold keep-or-drop for the owner, unless the
+  silent-base pattern below decides keep. Where every A run that gives it also names the base text's
+  silence on the rule as a gap, record that silent-base pattern beside the tally: those runs reached
+  the outcome on judgement the text did not require. When B passes and the rule's Source cites two
+  or more real occurrences — sessions that met the failure in the work the rule governs — the
+  pattern decides keep: the Application test is recorded as passed with the pattern beside the
+  tally, and the change goes on to its commit. Where the pattern holds but those conditions do not,
+  a hold's recommendation names it, and the owner rules on that pattern, not on the tally alone.
+  Source: WIs 2035, 2854; the disposition, the owner, 2026-12-01 (WI 2874's amendment), after holds
+  on WIs 2035, 2849, 2854, 2857, 2874, 2875.
 - **Procedure** — the A/B test as for a rule where the change replaces or restructures existing
   text, arm A being what carried such work before; a restructure meant to keep behaviour requires
   the old outcome, and a B run that departs from it is the finding. A procedure, skill, agent or
@@ -162,8 +175,9 @@ The commit follows only when every step is recorded as passed. An open finding o
 hold blocks it: the work item takes `gate: human` with the question and a recommendation
 (`WorkItem.md`). Run the leak gate again over the final staged diff, edit nothing after it, and
 commit the workflow repo by path (`GitCommit.md`). Then complete the work item (`Complete.md`) and
-commit the tickets repo; the completion report names a self-applied review or test, or an exposed
-arm A. Tickets-repo artifacts may be committed on sight before then.
+commit the tickets repo; the completion report names a self-applied review or test, an exposed arm
+A, or a keep decided by the silent-base pattern. Tickets-repo artifacts may be committed on sight
+before then.
 
 ## The `workflowchange.md` Template
 
@@ -174,12 +188,13 @@ arm A. Tickets-repo artifacts may be committed on sight before then.
 
 ## Voice
 ## Gates
-- Leak gate (command + output) / Coherence / Form / Fit / Plan
+- Examples run (command + output) / Leak gate (command + output) / Coherence / Form / Fit / Plan
 ## Independent Review
 **Mode:** <external | self-applied — reason>  **Briefs:** <paths>
 | Round | Finding (file:line quoted) | Disposition |
 ## Application Test
 | Brief | Arm | Runs | Required-of-total | Gaps found |
+**Silent-base pattern:** <not held / held: keep / held: owner's hold>
 ## Audit Trail
 - `path`: <what changed and why>
 ```
@@ -190,4 +205,4 @@ arm A. Tickets-repo artifacts may be committed on sight before then.
   itself changes: a new term is a claim about the tree, not only about this diff.
 - A site-specific fact that a generic procedure genuinely needs is a sign the procedure should
   name a role and let the overlay supply the value — not a reason to publish the value.
-- 193 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
+- 208 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
