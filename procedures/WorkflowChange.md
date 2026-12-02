@@ -8,14 +8,14 @@ by every later session. So every change to it runs this pipeline, recorded in on
 is tested against the text it replaces.
 
 Two kinds of work item carry other records beside it. An adoption into the workflow repo keeps
-`Adopt.md`'s inventory, redaction list, Fidelity and Fit in `adopt.md`, its Execute standing for the
-Draft, and runs every other step here at the highest tier among its take rows, voicing only its
-connective text and replacements, never source prose. A work item that also changes code — a
-project's, or the repo's own tooling — takes the code through the Work Item pipeline (`AGENTS.md`)
-to its Voice, which serves here too, and then runs this procedure from the Gates on over the whole
-workflow-repo diff, code included. In both, this procedure's commit step makes the workflow-repo
-commit, the item's own pipeline completes it, and its later steps leave the committed text to this
-procedure: an edit to it re-enters here.
+`Adopt.md`'s inventory, redaction list, Fidelity and its own Fit in `adopt.md`, its Execute standing
+for the Draft, and runs every other step here, this procedure's Fit gate included, at the highest
+tier among its take rows, voicing only its connective text and replacements, never source prose. A
+work item that also changes code — a project's, or the repo's own tooling — takes the code through
+the Work Item pipeline (`AGENTS.md`) to its Voice, which serves here too, and then runs this
+procedure from the Gates on over the whole workflow-repo diff, code included. In both, this
+procedure's commit step makes the workflow-repo commit, the item's own pipeline completes it, and
+its later steps leave the committed text to this procedure: an edit to it re-enters here.
 
 ## Inputs
 
@@ -109,7 +109,13 @@ Each result is recorded; a failed gate returns to the Draft, with the whole set 
   states its count and why.
 - **Fit** — the change contradicts no directive in `AGENTS.md` and no existing procedure; where it
   supersedes one, the superseded text, and any restatement of it anywhere in the repo, is changed in
-  the same change. One authority per rule.
+  the same change. One authority per rule. Each rule the change places, moves to another step or
+  section, or widens, and each rule in a step or section whose reach it narrows, sits where it
+  reaches every case it must govern: a step is read for when it runs — which tiers, and which
+  adoptions, code items and re-entries reach it — and a section outside every step for its scope.
+  The Draft section of `workflowchange.md`, kept even for an item that skips the Draft step, says
+  why the placement covers every such case, restated when a fix moves the rule. That place can be a
+  step other than the one the work item names. Source: WIs 2857, 2889.
 - **Plan** — at the procedure tier, every requirement of `plan.md` ticked against the draft;
   recorded as not applicable at the others.
 
@@ -186,6 +192,8 @@ before then.
 
 **Tier:** <wording | rule | procedure> — <reason>
 
+## Draft
+- <each rule's step or section, and why it reaches every case; none at the wording tier>
 ## Voice
 ## Gates
 - Examples run (command + output) / Leak gate (command + output) / Coherence / Form / Fit / Plan
@@ -205,4 +213,4 @@ before then.
   itself changes: a new term is a claim about the tree, not only about this diff.
 - A site-specific fact that a generic procedure genuinely needs is a sign the procedure should
   name a role and let the overlay supply the value — not a reason to publish the value.
-- 208 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
+- 216 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.

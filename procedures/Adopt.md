@@ -54,8 +54,9 @@ from the source with the listed identifiers replaced, and record the replacement
 
 Fidelity and Fit are this procedure's own and run in-session; the rest are shared with
 `WorkflowChange.md`. Record each result in `adopt.md`. An adoption into the workflow repo also runs
-`WorkflowChange.md`, recorded in a `workflowchange.md` beside `adopt.md` (its Intent says which
-steps); its Voice never touches a file taken as-is, which Fidelity holds byte-identical.
+`WorkflowChange.md`, `WorkflowChange.md`'s Fit gate included, recorded in a `workflowchange.md`
+beside `adopt.md` (its Intent says which steps); its Voice never touches a file taken as-is, which
+Fidelity holds byte-identical.
 
 - **Fidelity** — every take row landed (a file taken as-is is byte-identical to the source:
   `cmp`), every decline row is absent, and `git diff --cached --name-only` lists only the files
@@ -109,4 +110,4 @@ Confirmed by <owner> on <date>.
 
 - Take an item whole or decline it. Where only part is generic, the redacted rewrite is the item.
 - Adopted prose keeps the source's voice where it is directive; its history is not adopted.
-- 112 lines, over the 100-line target: both directions, the template, and the workflow-repo hand-off.
+- 113 lines, over the 100-line target: both directions, the template, and the workflow-repo hand-off.
