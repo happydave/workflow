@@ -72,7 +72,7 @@ Then verification email is sent and account is created in unverified state
 AI has freedom over: route patterns, validation libraries, exact HTTP status wording (unless security-critical), internal error handling structure, and non-functional optimizations unless listed below.
 
 **Edge Cases & Required Error Responses**
-Bullet list of significant exceptions and exactly how the system must respond (status code, user message intent, retryability, etc.).
+Bullet list of significant exceptions and exactly how the system must respond (status code, user message intent, retryability, etc.). An Edge Case that specifies behavior — an order, a form, a refusal, a response — names the scenario or row under **Required Behaviors & Verifications** that holds it, and one that has none gets one: Code review treats it as a requirement, and an Edge Case that no scenario or row holds reaches review untested. Source: WIs 2822, 2869.
 
 **Non-Functional Constraints** (only when critical to the project)
 List only project-wide or feature-specific requirements that affect correctness or viability.
