@@ -45,6 +45,31 @@ owes only these.
   1828), and a check against git's index gives a wrong answer when another session in a shared clone
   changes that index (WI 2531). After the last control, a diff against that commit shows nothing: a
   control left applied forges every result after it.
+- **Apply a break whole, and restore it however its script ends.** A break given as several
+  replacements asserts that every target matches exactly as many times as the break intends, once
+  unless it says otherwise, in the unedited file before writing any — the rule `skills/markdown.md`,
+  *Scripted Multi-Substitution Edits*, gives for documents, without its option of writing after each
+  substitution, which leaves a break half-applied when a later target is missing. Replacements that
+  touch the same line are written as one edit of it, since the first rewrites the line the second
+  matches. A script that applies a break carries the control through to its restore: the
+  applied-state check, the run, any liveness probe the result owes, the diff of each file against
+  its copy, then the restore and the hash check. It captures the run's status
+  (`rc=0; cmd > log 2>&1 || rc=$?`), so an expected failure does not end it under `set -e`. Once the
+  copies and their recorded hashes are in the scratch directory, and before its first edit, it sets
+  a `trap` on EXIT, INT, TERM and PIPE whose handler runs without `set -e`, restores from the copies,
+  removes any file the script placed in the tree under test (`rm -f`), checks the hashes, deletes
+  the copies once they match, and exits non-zero if a check failed, with 128 plus the signal's
+  number when a signal entered it, and with the status it was entered with otherwise. A restore made
+  by hand deletes its copies once their hashes match too. A kill no trap catches, such as the KILL
+  `timeout -k` sends, leaves the break applied and its copies in place, so before the next break's
+  copies are taken, scripted or by hand, a copy still in the scratch directory is an unfinished
+  restore: that file is restored from it and its hash checked before anything is copied again. A
+  command that edits or restores files, or whose exit status is read — a break script, a control's
+  run, an applied-state or hash check, a guard command — sends its output to a file that is read
+  afterwards, as `skills/go.md` says of a gate but without its `PIPESTATUS` exception, never into
+  `head` or another reader that can close early: a pipeline's status is the reader's, and an early
+  close kills the command with SIGPIPE before its later lines run (WIs 1557, 1727, 2199, 2424, 2462,
+  2822).
 - **Bound every call a break could leave blocking, before the first control.** A test of a call that
   can block or loop once the behavior under control is gone — a server that starts, a client that
   waits for a callback, an argument loop whose exit the break removes — runs that call under its own
