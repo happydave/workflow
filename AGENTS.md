@@ -89,7 +89,7 @@ This repository is public and holds only generic procedure. Site-specific values
 **knowledge** — reference material, non-normative; the site overlay's `knowledge/` adds site facts
 - `tools/kind.md` — operating a kind cluster
 - `vscode-agent-registration.md` — registering agents for VS Code
-- `negative-controls.md` — how a full negative-control sweep runs, the deadline on a test's call a break could leave blocking, and the worked cases behind the rules
+- `negative-controls.md` — how a full negative-control sweep runs, the deadline on a test's call a break could leave blocking, applying a break whole and restoring it from a trap, and the worked cases behind the rules
 - `multi-session-cases.md` — the worked cases behind `MultiSession.md`
 
 ## Typical Pipelines
