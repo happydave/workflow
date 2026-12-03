@@ -47,29 +47,54 @@ owes only these.
   control left applied forges every result after it.
 - **Apply a break whole, and restore it however its script ends.** A break given as several
   replacements asserts that every target matches exactly as many times as the break intends, once
-  unless it says otherwise, in the unedited file before writing any — the rule `skills/markdown.md`,
-  *Scripted Multi-Substitution Edits*, gives for documents, without its option of writing after each
-  substitution, which leaves a break half-applied when a later target is missing. Replacements that
-  touch the same line are written as one edit of it, since the first rewrites the line the second
-  matches. A script that applies a break carries the control through to its restore: the
-  applied-state check, the run, any liveness probe the result owes, the diff of each file against
-  its copy, then the restore and the hash check. It captures the run's status
-  (`rc=0; cmd > log 2>&1 || rc=$?`), so an expected failure does not end it under `set -e`. Once the
-  copies and their recorded hashes are in the scratch directory, and before its first edit, it sets
-  a `trap` on EXIT, INT, TERM and PIPE whose handler runs without `set -e`, restores from the copies,
-  removes any file the script placed in the tree under test (`rm -f`), checks the hashes, deletes
-  the copies once they match, and exits non-zero if a check failed, with 128 plus the signal's
-  number when a signal entered it, and with the status it was entered with otherwise. A restore made
-  by hand deletes its copies once their hashes match too. A kill no trap catches, such as the KILL
-  `timeout -k` sends, leaves the break applied and its copies in place, so before the next break's
-  copies are taken, scripted or by hand, a copy still in the scratch directory is an unfinished
-  restore: that file is restored from it and its hash checked before anything is copied again. A
-  command that edits or restores files, or whose exit status is read — a break script, a control's
-  run, an applied-state or hash check, a guard command — sends its output to a file that is read
-  afterwards, as `skills/go.md` says of a gate but without its `PIPESTATUS` exception, never into
-  `head` or another reader that can close early: a pipeline's status is the reader's, and an early
-  close kills the command with SIGPIPE before its later lines run (WIs 1557, 1727, 2199, 2424, 2462,
-  2822).
+  unless it says otherwise, in the unedited file before writing any, counting occurrences rather
+  than lines (`grep -c` counts lines, so a target twice on one line reads as once) — the rule
+  `skills/markdown.md`, *Scripted Multi-Substitution Edits*, gives for documents, without its option
+  of writing after each substitution, which leaves a break half-applied when a later target is
+  missing. Replacements that touch the same line are written as one edit of it, since the first
+  rewrites the line the second matches. Copies, their recorded hashes and a script's list of the
+  files it places in the tree go in **the copy directory**,
+  `<scratch directory>/breaks/<work item>-<step>/`, named for the loop that takes them: `code` for
+  `Code.md` step 4's loop, Code Review's return to it included, and `test` for Test's controls and a
+  sweep, so that no session or step reads another's copies, still in use, as an unfinished restore
+  of its own; logs go elsewhere. A script that applies a break carries the control through the
+  applied-state check, the run and any liveness probe the result owes, then ends with `exit 0`,
+  leaving the restore to its trap's handler so that the restore runs once. It captures the run's
+  status (`rc=0; cmd > log 2>&1 || rc=$?`), so an expected failure does not end it under `set -e`,
+  and writes it to its log (`echo "rc=$rc" >> log`). It lists each file it will place in the tree,
+  such as a probe, before creating it; a placed file is a path absent before the script runs, and
+  the script refuses to list one that exists. Once the copies and their recorded hashes are in
+  place, and before its first edit, it sets a `trap` on EXIT, INT, TERM and PIPE, each handing the
+  handler the status to exit with — `trap 'restore $?' EXIT`, and 128 plus the signal's number for a
+  signal, `trap 'restore 143' TERM` — since any command the handler runs first replaces `$?`. The
+  handler then clears the EXIT trap and ignores the signals (`trap - EXIT; trap '' INT TERM PIPE`),
+  since bash runs the EXIT trap again when a signal's handler calls `exit` and a second signal would
+  cut the restore short, and runs without `set -e`: it writes each file's diff against its copy to a
+  log, restores from the copies, removes the listed files (`rm -f`), checks the hashes, empties the
+  copy directory once they match, and exits with the status it was handed, or 1 where that is 0 and
+  a check failed. That diff log, read once the script ends, stands in for the look before restoring
+  that the bullet above asks for: a break it shows other than the one intended voids the run's
+  result, and any other edit it shows is carried over from it as from a leftover's diff, below. A
+  restore made by hand empties the copy directory once its hashes match too. A kill no trap catches,
+  such as the KILL `timeout -k` sends, leaves the break applied and its copies in place, so before a
+  break's copies are taken, scripted or by hand, and after a change's last break in Code's loop,
+  anything still in the copy directory is an unfinished restore, settled before anything is copied
+  again. Each file's diff against its copy is written to a file and read first. A copy that matches
+  its recorded hash is restored from, and the restored file's hash checked; a copy with no recorded
+  hash, or one that does not match it, is never restored from, and any break its diff shows is
+  undone by hand. Either way, and for the handler's diff log too, an edit a diff shows beyond the
+  control's own (its break and the files it placed) is carried onto the restored file by hand from
+  the saved diff, the listed files are removed, and the copy directory is emptied. A command that
+  edits or restores files, or whose exit status is read — a break script, a control's run, an
+  applied-state or hash check, the assertion that every target matches — sends its output to a file
+  by redirection (`> log 2>&1`), never through a pipe, `tee` included, and the file is read
+  afterwards, as `skills/go.md` says of a gate but without its `PIPESTATUS` exception: a pipeline's
+  status is its last command's, and a reader that closes early, such as `head`, kills the command
+  with SIGPIPE before its later lines run. A command substitution with no pipe inside it, in a plain
+  assignment such as `h=$(sha256sum -- "$copy")`, reads the whole output and keeps the command's
+  status, and stands in for the file; `local`, `export` and `declare` replace that status with their
+  own (WIs 1557, 1727, 2199, 2424, 2462, 2822; the handler's second run and the leftover copy, WI
+  2893).
 - **Bound every call a break could leave blocking, before the first control.** A test of a call that
   can block or loop once the behavior under control is gone — a server that starts, a client that
   waits for a callback, an argument loop whose exit the break removes — runs that call under its own
