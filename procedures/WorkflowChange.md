@@ -12,14 +12,18 @@ Two kinds of work item carry other records beside it. An adoption into the workf
 for the Draft, and runs every other step here, this procedure's Fit gate included, at the highest
 tier among its take rows, voicing only its connective text and replacements, never source prose. A
 work item that also changes code — a project's, or the repo's own tooling — takes the code through
-the Work Item pipeline (`AGENTS.md`) to its Voice, which serves here too, and then runs this
-procedure from the Gates on over the whole workflow-repo diff, code included. In both, this
-procedure's commit step makes the workflow-repo commit, the item's own pipeline completes it, and
-its later steps leave the committed text to this procedure: an edit to it re-enters here.
+the Work Item pipeline (`AGENTS.md`) to its Voice, which serves here too, and then records its tier
+here (*Work item and tier*) and runs this procedure from the Gates on over the whole workflow-repo
+diff, code included. In both, this procedure's commit step makes the workflow-repo commit, the
+item's own pipeline completes it, and its later steps leave the committed text to this procedure: an
+edit to it re-enters here.
 
 ## Inputs
 
-- The staged diff (`git diff --cached`), this change's paths staged by path.
+- The staged diff, `git diff --cached -- <paths>` over this change's paths, staged by path: in a
+  clone other sessions share, a bare `git diff --cached` lists their staged work too. A review brief
+  reads the diff this way, and an arm's documents are built from this change's paths; the leak gate
+  reads the whole index (*Leak gate*).
 - **The base** — the commit the change starts from.
 - **The site term list** — `redaction.txt` in the site overlay: one extended regular expression per
   line, `#` comments allowed, naming every identifier that must not be published (addresses,
@@ -28,12 +32,16 @@ its later steps leave the committed text to this procedure: an edit to it re-ent
   redaction list with the site term list appended (`Adopt.md` step 5), at every run.
 
 A merge runs this procedure over what the merge itself writes, its conflict resolutions; a revert
-runs at the tier of the change it reverts.
+runs at the tier of the change it reverts. A change to this procedure, or to any document a step
+here runs or reads, such as `Voice.md`, `Dispatch.md`, `Adopt.md` or `GitCommit.md`, runs under the
+base text of each; what it changes binds the runs that start after its commit.
 
 ## Procedure
 
 Steps are cited by name. **Re-entry:** a fix's own new prose is voiced as it is written; an edit
-after the Gates repeats them; an edit that adds or changes a rule also repeats the Independent
+after the Gates repeats them, the Examples run only over each example the edit added or changed, and
+each whose surrounding text saying what it does the edit changed (`AGENTS.md`, *A test suite runs
+once for each tree it certifies*); an edit that adds or changes a rule also repeats the Independent
 review and, at the rule or procedure tier, the Application test's new-text arm. A reworked test
 scenario re-runs every arm.
 
@@ -52,7 +60,9 @@ higher tier when in doubt or when the author and the reviewer disagree:
   `AGENTS.md`, or reorders or restructures a procedure's steps, a passage moved into, out of or
   between steps included.
 
-A tier raised later re-runs the Independent review and every step the new tier adds or changes.
+A tier raised later re-runs the Independent review and every step the new tier adds or changes. A
+tier raised to procedure after the Draft writes or revises `plan.md` and `planreview.md` against the
+draft as it stands, and the draft is revised to the reviewed plan before the Gates run again.
 
 ### Plan and Plan Review
 
@@ -76,22 +86,31 @@ and its build-gate rerun is the Gates step.
 
 ### Gates
 
-Each result is recorded; a failed gate returns to the Draft, with the whole set repeated afterwards.
+Each result is recorded; a failed gate returns to the Draft, with the whole set repeated afterwards
+(the Examples run as *Re-entry* limits it).
 
 - **Examples run** — every runnable command or code example the change adds or changes is run in a
   throwaway directory, in a scratch shell or with the runner its language needs, under the shell
   options the text says it runs with, such as `set -e`; the command and what it printed are
   recorded, and the gate passes when each run does what the text around it says it does. A program
   the example names that does not exist where it runs, a placeholder script among them, is a
-  stand-in the run creates; an example that would change a host, a remote or files outside that
-  directory runs against stand-ins the run created, or is recorded as not run, with the reason.
-  Source: WIs 2849, 2874.
+  stand-in the run creates, written as `Dispatch.md` says of a script, and a placeholder argument,
+  such as the leak gate's `<term-list>`, is filled with a value the run supplies, recorded with the
+  run; an example that would change a host, a remote or files outside that directory runs against
+  stand-ins the run created, or is recorded as not run, with the reason. The examples in an
+  adoption's file taken as-is or with redaction are run too, and the file is edited only at its
+  replacements: a failed run returns to Execute, the adoption's Draft, with its row moved to take
+  with redaction where replacing an identifier, listed or newly added, fixes it, and to decline
+  otherwise; a newly added term is confirmed by the owner (`Adopt.md` step 3), and the gates repeat
+  as for any return to the Draft. Source: WIs 2849, 2874, 2894.
 - **Leak gate** — the term list over the **added** lines of the staged diff, output pasted, must be
   empty. Removed lines are excluded on purpose: deleting a leaked term is the cleanup, and a gate
-  that reads removals fails the change that fixes the leak. The `+++` file headers are excluded so
-  a file name cannot trip it. `<term-list>` is the overlay's `redaction.txt` by its full path. The
+  that reads removals fails the change that fixes the leak. The `+++` file headers are excluded so a
+  file name cannot trip it. `<term-list>` is the overlay's `redaction.txt` by its full path. The
   pass is exit status 1 with no output; status 2 is an unreadable list, a failure, since its empty
-  output looks like a pass.
+  output looks like a pass. The command reads the whole index; a hit is located by re-running it
+  over each staged path (`git diff --cached -U0 -- <path> | …`), and one in another session's path
+  is reported to that session (`GitCommit.md` step 4) and does not fail this change's gate.
 
   ```sh
   git diff --cached -U0 | grep -E '^\+' | grep -vE '^\+\+\+ ' | grep -nE -f <term-list>; echo "exit $?"
@@ -143,46 +162,58 @@ rounds; what remains after the third, a rule-changing fix made in it included, i
 - **Wording** — none; the review's tier question checks the tier.
 - **Rule** — the A/B test. A scenario that makes the rule load-bearing, built from the failure the
   work item cites when it cites one, whose outcome is one observable the run's answer states (a
-  field set or not, a step run or skipped, a line that requires it or none). Arm A gets the touched
-  documents as they stand at the base, arm B as this change stages them; the prompt is identical and
-  also names the documents the touched ones cite; each run is a fresh agent told nothing about the
-  change; at least two runs per arm. Each arm sees only its own version, including what the harness
-  loads into every agent, which can be a copy taken before the edit as well as after it: run arm A
-  before the edit reaches the tree that harness reads — as early as the Work item step — or from a
-  base checkout only when every document it loads comes from there, and record any exposure, a
-  re-run after the edit included, as a limit on the result. B passes when every B run gives the
-  required outcome. **Any** A run that gives it is a finding: rework the scenario so the rule
-  decides the outcome, or record that it does not and hold keep-or-drop for the owner, unless the
-  silent-base pattern below decides keep. Where every A run that gives it also names the base text's
-  silence on the rule as a gap, record that silent-base pattern beside the tally: those runs reached
-  the outcome on judgement the text did not require. When B passes and the rule's Source cites two
-  or more real occurrences — sessions that met the failure in the work the rule governs — the
-  pattern decides keep: the Application test is recorded as passed with the pattern beside the
-  tally, and the change goes on to its commit. Where the pattern holds but those conditions do not,
-  a hold's recommendation names it, and the owner rules on that pattern, not on the tally alone.
-  Source: WIs 2035, 2854; the disposition, the owner, 2026-12-01 (WI 2874's amendment), after holds
-  on WIs 2035, 2849, 2854, 2857, 2874, 2875.
+  field set or not, a step run or skipped, a line that requires it or none). Where the rule is about
+  the order of work, the outcome names the point in the run at which it is read, such as "before the
+  first control runs", since a run that does the work late still shows it done at the end. An
+  order-of-work outcome is read from what the run did: the brief has a run that executes commands
+  keep a command log in its own directory, and an outcome read from the run's account alone is
+  recorded as a limit. Arm A gets the touched documents as they stand at the base, arm B as this
+  change stages them; the prompt is identical and also names the documents the touched ones cite;
+  each run is a fresh agent told nothing about the change; at least two runs per arm. Each arm sees
+  only its own version, including what the harness loads into every agent, which can be a copy taken
+  before the edit as well as after it: run arm A before the edit reaches the tree that harness reads
+  — as early as the Work item step — or from a base checkout only when every document it loads comes
+  from there, run arm B only once the staged text has reached that tree, in a session started after
+  it where the harness copies its documents at session start, and record any exposure of either arm,
+  a re-run after the edit included, as a limit on the result. B passes when every B run gives the
+  required outcome; a B run that does not give it returns the change to the Draft, with re-entry
+  applied, or, where its gap report shows the scenario at fault, the scenario is reworked and every
+  arm re-runs. **Any** A run that gives it is a finding: rework the scenario so the rule decides the
+  outcome, or record that it does not and hold keep-or-drop for the owner, unless the silent-base
+  pattern below decides keep. Where every A run that gives it also names the base text's silence on
+  the rule as a gap, record that silent-base pattern beside the tally: those runs reached the
+  outcome on judgement the text did not require. When B passes and the rule's Source cites two or
+  more real occurrences — sessions that met the failure in the work the rule governs — the pattern
+  decides keep: the Application test is recorded as passed with the pattern beside the tally, and
+  the change goes on to its commit. Where the pattern holds but those conditions do not, a hold's
+  recommendation names it, and the owner rules on that pattern, not on the tally alone. Source: WIs
+  2035, 2854; an outcome read at the wrong point in the run, WIs 2854, 2857; the disposition, the
+  owner, 2026-12-01 (WI 2874's amendment), after holds on WIs 2035, 2849, 2854, 2857, 2874, 2875.
 - **Procedure** — the A/B test as for a rule where the change replaces or restructures existing
-  text, arm A being what carried such work before; a restructure meant to keep behaviour requires
-  the old outcome, and a B run that departs from it is the finding. A procedure, skill, agent or
-  pipeline whose text replaces none runs one arm, at least two runs, each a live run before the
-  commit or a fresh agent given the documents and a realistic task that makes their rules
-  load-bearing.
+  text, arm A being what carried such work before; the silent-base pattern applies where the change
+  also alters what a session does. A restructure meant to keep behaviour requires the old outcome of
+  both arms. There an A run that gives it is expected, not a finding; a B run that departs from it
+  is handled as a B run that misses its outcome, above; and an A run that does not give it means the
+  scenario is reworked. A procedure, skill, agent or pipeline whose text replaces none runs one arm,
+  at least two runs, each a live run before the commit or a fresh agent given the documents and a
+  realistic task that makes their rules load-bearing. In any procedure-tier change, each rule it
+  adds or changes in existing text also runs its own A/B test as for a rule.
 - **No fresh agent** — the author runs the arms on paper, recorded as self-applied.
 
 Every run reports the gaps and ambiguities it met, the prompt being identical across arms; a
 correctness gap a new-text run reports is fixed and re-entry applied. One brief per prompt,
-`briefs/workflowchange-test-<n>-brief.md`, naming its arms; results are recorded as
-required-of-total per arm.
+`briefs/workflowchange-test-<n>-brief.md`, naming its arms, and a brief whose run writes a script
+says how, as `Dispatch.md` requires; results are recorded as required-of-total per arm.
 
 ### Commit and complete
 
 The commit follows only when every step is recorded as passed. An open finding or a keep-or-drop
 hold blocks it: the work item takes `gate: human` with the question and a recommendation
 (`WorkItem.md`). Run the leak gate again over the final staged diff, edit nothing after it, and
-commit the workflow repo by path (`GitCommit.md`). Then complete the work item (`Complete.md`) and
-commit the tickets repo; the completion report names a self-applied review or test, an exposed arm
-A, or a keep decided by the silent-base pattern. Tickets-repo artifacts may be committed on sight
+commit the workflow repo by path (`GitCommit.md`). Then, unless the item's own pipeline completes it
+(an adoption or a code item, *Intent*), complete the work item (`Complete.md`) and commit the
+tickets repo. In every case, the completion report names a self-applied review or test, an exposed
+arm, or a keep decided by the silent-base pattern. Tickets-repo artifacts may be committed on sight
 before then.
 
 ## The `workflowchange.md` Template
@@ -213,4 +244,4 @@ before then.
   itself changes: a new term is a claim about the tree, not only about this diff.
 - A site-specific fact that a generic procedure genuinely needs is a sign the procedure should
   name a role and let the overlay supply the value — not a reason to publish the value.
-- 216 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
+- 247 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.

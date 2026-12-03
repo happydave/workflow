@@ -12,18 +12,20 @@ applies.
 ## When
 
 After `test.md` exists and before Document, for every work item; a `WorkflowChange.md` run takes it
-over its draft, before its Gates. The step is never skipped: when nothing in scope was added or
-changed, the artifact is one line.
+over its draft, before its Gates, recording it in `workflowchange.md`'s Voice section in place of
+`voice.md`, with the Gates step as its build-gate rerun (`WorkflowChange.md`, *Voice*). The step is
+never skipped: when nothing in scope was added or changed, the artifact is one line.
 
 ## Procedure
 
 ### 1. Identify Scope
 
-Take the diff of this work item's changes: `git diff <base>` for uncommitted work, staged and
-unstaged; `git diff <base> <last commit>` once it is committed, so later commits by others stay out.
-The base is the merge-base with the target branch, or, for work committed directly on the trunk,
-the last commit before the item's first change. Where other work is interleaved on the trunk, diff
-the item's own commits one by one instead of the range. From the diff collect:
+Take the diff of this work item's changes over its own paths: `git diff <base> -- <paths>` for
+uncommitted work, staged and unstaged, since a clone other sessions share holds their edits too;
+`git diff <base> <last commit>` once it is committed, so later commits by others stay out. The base
+is the merge-base with the target branch, or, for work committed directly on the trunk, the last
+commit before the item's first change. Where other work is interleaved on the trunk, diff the item's
+own commits one by one instead of the range. From the diff collect:
 
 - comment lines added or changed
 - documentation prose files added or changed

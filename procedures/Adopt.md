@@ -53,17 +53,21 @@ from the source with the listed identifiers replaced, and record the replacement
 ### 5. Review
 
 Fidelity and Fit are this procedure's own and run in-session; the rest are shared with
-`WorkflowChange.md`. Record each result in `adopt.md`. An adoption into the workflow repo also runs
-`WorkflowChange.md`, `WorkflowChange.md`'s Fit gate included, recorded in a `workflowchange.md`
-beside `adopt.md` (its Intent says which steps); its Voice never touches a file taken as-is, which
-Fidelity holds byte-identical.
+`WorkflowChange.md`. Record each result in `adopt.md`, except that an adoption into the workflow
+repo records the shared Leak gate and Coherence in `workflowchange.md`'s Gates, which `adopt.md`
+cites. Such an adoption also runs `WorkflowChange.md`, `WorkflowChange.md`'s Fit gate included,
+recorded in a `workflowchange.md` beside `adopt.md` (its Intent says which steps); its Voice voices
+only connective text and replacements, never source prose (`WorkflowChange.md`, *Intent*), so a
+file taken as-is stays byte-identical for Fidelity.
 
-- **Fidelity** — every take row landed (a file taken as-is is byte-identical to the source:
-  `cmp`), every decline row is absent, and `git diff --cached --name-only` lists only the files
-  the inventory names.
-- **Leak gate** — the redaction list from step 3 over the staged diff, output pasted into
-  `adopt.md`, must be empty. When the target is the workflow repo, the site term list is appended
-  to the redaction list and the gate runs as `WorkflowChange.md` specifies; otherwise:
+- **Fidelity** — every take row landed (a file taken as-is is byte-identical to the source: `cmp`),
+  every decline row is absent, and `git diff --cached --name-only` lists no file outside the
+  inventory and the indexes step 4 updates but another session's staged paths, which are left as
+  they are (`GitCommit.md` step 2).
+- **Leak gate** — the redaction list from step 3 over the staged diff, output pasted into `adopt.md`
+  (into `workflowchange.md`'s Gates for the workflow repo), must be empty. When the target is the
+  workflow repo, the site term list is appended to the redaction list and the gate runs as
+  `WorkflowChange.md` specifies; otherwise:
 
   ```sh
   git diff --cached | grep -inE 'term1|term2|term3'
@@ -101,6 +105,7 @@ Confirmed by <owner> on <date>.
 
 ## Review
 - Fidelity / Leak gate (command + output) / Coherence / Fit
+- In the workflow repo: Leak gate and Coherence cite `workflowchange.md`
 
 ## Audit Trail
 - `path`: <what changed and why>
@@ -110,4 +115,4 @@ Confirmed by <owner> on <date>.
 
 - Take an item whole or decline it. Where only part is generic, the redacted rewrite is the item.
 - Adopted prose keeps the source's voice where it is directive; its history is not adopted.
-- 113 lines, over the 100-line target: both directions, the template, and the workflow-repo hand-off.
+- 118 lines, over the 100-line target: both directions, the template, and the workflow-repo hand-off.
