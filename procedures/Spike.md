@@ -78,10 +78,11 @@ load-bearing, and skipping it is how a spike ends up measuring the wrong thing:
   corroborate.) Deciding this before you see the result is what keeps it honest.
 - **Premises to verify** — any concrete claim about existing code, data, or tooling that the spike
   will build on must be confirmed against the actual artifact *before* building, not from memory or
-  documentation. (A shipped workflow may be wrapped and hide steps; an installed tool may be a
-  version behind; a model list is not a model graph.) This is the one rule imported wholesale from
-  `Plan.md`'s open-and-verify discipline, because it is the cheapest defect to prevent and the most
-  expensive to discover mid-run.
+  documentation (`skills/evidence.md`, *A Value Comes From Output or the Artifact It Describes*). (A
+  shipped workflow may be wrapped and hide steps; an installed tool may be a version behind; a model
+  list is not a model graph.) Like `Plan.md`'s open-and-verify, it is stricter than the general rule
+  and does not accept a reported value in place of the artifact: a wrong premise is the cheapest
+  defect to prevent and the most expensive to discover mid-run.
 
 For a high-stakes or expensive spike, review the Design before executing. This can be inline — a short
 adversarial pass over your own Design in the same session, asking what it would measure that is *not*

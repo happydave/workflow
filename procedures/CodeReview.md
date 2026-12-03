@@ -51,7 +51,7 @@ Read all changed files in full. Do not skim. For each file, identify:
 
 Produce a brief **change summary** grouping files by category. Flag any changes that are not traceable to the plan or `code.md` — these may be unintended or out-of-scope.
 
-A diff too large to read well in one context may be divided by independent area among helper sessions, each given the plan's requirements for its area. The review stays the Agent's: read directly the paths the plan's invariants and the Safety dimension run through, run the searches for callers and readers that cross areas, verify every delegated finding in the code before acting on it, and record in `codereview.md` which areas were delegated and to what brief. A delegated area that reports nothing is recorded as read by a helper, not as clean (WI 1756).
+A diff too large to read well in one context may be divided by independent area among helper sessions, each given the plan's requirements for its area. The review stays the Agent's: read directly the paths the plan's invariants and the Safety dimension run through, run the searches for callers and readers that cross areas, verify every delegated finding in the code before acting on it, and record in `codereview.md` which areas were delegated and to what brief. A delegated area that reports nothing is recorded as read by a helper, not as clean (WI 1756). Each helper reports what it did not read, and `codereview.md` records it beside the area (`skills/evidence.md`, *A Claim From Reading Says What Was Not Read*).
 
 ### 3. Agent: Evaluate
 
@@ -80,7 +80,7 @@ Also scan exhaustively for mechanical issues regardless of change category:
 
 ### 4. Agent: Report Findings
 
-For each finding, apply one of the four responses below before reporting. Whichever response applies an edit, the finding is recorded as resolved only after the file's diff has been read: a script's output can show that an edit failed, never that it succeeded. An edit that did not land leaves the finding open, and a failed precondition is evidence about the text — re-open the file before retrying (WI 1657).
+For each finding, apply one of the four responses below before reporting. Whichever response applies an edit, the finding is recorded as resolved only after the file's diff has been read (`skills/evidence.md`, *A Value Comes From Output or the Artifact It Describes*): a script's output can show that an edit failed, never that it succeeded. An edit that did not land leaves the finding open, and a failed precondition is evidence about the text — re-open the file before retrying (WI 1657).
 
 **Fix directly** — if there is an obvious, good solution and the risk is low: apply it, then include the finding in the summary as resolved. This is the default for linter-class issues, typos, name mismatches, and any substantive issue where the correct fix is unambiguous.
 

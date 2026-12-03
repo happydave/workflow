@@ -27,6 +27,40 @@ Confidence labels reflect the strength of the **evidence**, not the appeal of th
 State the label with the claim. A confident sentence with no evidence behind it is a hypothesis
 wearing a conclusion's clothes.
 
+### A Value Comes From Output or the Artifact It Describes
+A value stated as fact — a hash, time, count, path, line, name, version, default or result — comes
+from output printed in this session, from the artifact it describes as opened in this session and
+unchanged since, or from a person or session that reported it to this session, named as reported.
+That holds wherever it goes: an artifact, a commit message, a report, a message to another session,
+or an argument to a command or tool call that changes state. Today's date or the current time comes
+from a clock read in the session, such as `date`. A value copied from a document that restates it —
+a work item, a note, a memory file, a snapshot the harness supplied when the session began — and a
+fact recalled from memory, such as a bug number, an API's shape or a default, are Hypotheses: each
+is checked against the artifact before anything rests on it, or is labelled Hypothesis where it is
+written; one passed to a state-changing command or call is checked, never only labelled. A command
+that reads or searches with such a value is how it is checked, and code written against a remembered
+API is checked by its build and first run. A value worked out from printed ones — a sum, a
+difference, an interval — is computed by a command or names its inputs. A value is written in a call
+after the one that printed it, never in the same command, heredoc or batch of parallel calls: one
+not yet printed is left out, and a message that needs it says it follows. Output the shell puts in
+place itself — a redirect, `tee`, a pipe, a command substitution — is that output. A hash is copied
+whole as printed, never shortened by hand, and never written only to disown it. A statement that a
+check ran names the run and what it printed, or who reported it, or says it was not run. A value the
+session set itself in an earlier call, such as a file it created or a name it chose, comes from that
+call. A name or path the work will create, chosen by the session, and an example marked as one, are
+not stated facts; a value a tool will assign — a hash, an ID, a time, a count — is left out until it
+is printed. Source: WIs 1098, 1125, 1137, 1152, 2508, 2509, 2552, 2759; WI 2671's sweep, classes C7
+and C4; messages, WI 2674 (WIs 2072, 2170, 2191, 2321, 2346, 2363, 2373, 2376, 2575).
+
+### A Claim From Reading Says What Was Not Read
+A claim that rests on reading — a survey, a review's sample, a search, a delegated reading — says
+what it read and what it did not read of what the claim covers: a file or section not opened, output
+cut short by `head`, `tail`, `grep -A` or a display limit, and paths a search did not cover. A claim
+drawn from cut output holds only for what the output showed, as a sample does (*A Count Comes From
+the Whole Population*), until an uncut run covers the rest. A delegated reading reports what it did
+not read, and the artifact that cites it records that. Source: WIs 939, 1039, 1160, 1184, 1256,
+1258, 1273, 1403, 1476, 1505, 1665, 1683, 1945, 2092, 2107, 2308, 2314, 2345, 2487, 2552.
+
 ### Verify the Artifact, Not Only Its Summary
 Summary statistics cannot reveal patterns, inflection points, or whether a thing is actually right.
 An interpretation drawn from summary numbers remains a **hypothesis until the artifact itself is
@@ -195,7 +229,12 @@ Reference this document wherever a claim must be defended by evidence:
 - **Spike** — the falsifiable check, the confidence labels, and "verify the artifact" and "a claim
   carries its task".
 - **WebResearch** — the evidence standard for harvested replies.
-- **Plan** — survey claims about existing code/data carry a confidence label; a claim inherited across
-  a task boundary is a Hypothesis until re-measured.
+- **Plan** — survey claims about existing code/data carry a confidence label and say what was not
+  read; values are taken from output, the artifact itself or a named reporter; a claim inherited
+  across a task boundary is a Hypothesis until re-measured.
 - **Code**, **Test**, **CodeReview** — a result that passes automated metrics is not verified until the
-  artifact behind it is examined; report outcomes at the confidence the evidence supports.
+  artifact behind it is examined; report outcomes at the confidence the evidence supports, each value
+  from output, the artifact or a named reporter, and each reading claim with what it did not read.
+
+240 lines, over the 100-line target: the general principles every evidence claim draws on, with the
+observability specializations beside them and their detail in `evidence/`.

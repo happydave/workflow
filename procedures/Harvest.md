@@ -211,12 +211,12 @@ Errata seeds: … Cross-links: … Named in prose only: … Wiki rows above `sup
 
 ## A. Distillation review
 Status: … Mode: external | self-applied
-Sample: <rows checked → sources opened>
+Sample: <rows checked → sources opened; not read: …>
 Findings by dimension (Fidelity, Labels, Dates, Scope, Links, Size): Blocking / Non-blocking
 Uncertain findings and dispositions: …
 
 ## B. Fidelity review
-Mode: … Sample: <claims re-read → sources>
+Mode: … Sample: <claims re-read → sources; not read: …>
 Escalations / Resolved / Observations
 Disposition: proceed to gates | held
 ```

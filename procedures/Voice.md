@@ -60,8 +60,9 @@ the base passed is fixed or reverted; rerun until clean. A reverted cut is noted
 
 Write it after step 3's cuts are in the files, from the diff that shows them: the working diff of
 the touched files, since step 1's range is frozen at the item's last commit and holds none of this
-pass's work. Record a cut only after confirming it landed there — a draft written from the cuts the
-pass meant to make records edits that do not exist (WIs 1651, 1669).
+pass's work. Record a cut only after confirming it landed there (`skills/evidence.md`, *A Value
+Comes From Output or the Artifact It Describes*) — a draft written from the cuts the pass meant to
+make records edits that do not exist (WIs 1651, 1669).
 
 In the work item folder: the base and scope from step 1, the reference files read, and only the cuts
 a later reader might miss — a removed reason, a sentence moved to a test's assertion message, a
