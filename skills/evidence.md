@@ -121,13 +121,24 @@ A surprising number from a changed build is compared against the unchanged build
 machine, before it is attributed to anything. Without that control run, "the change made it worse"
 and "it was always this bad" are indistinguishable — and both mistakes have been published.
 
-### Keep Evidence a Later Step Reads Out of `/tmp`
-A baseline, disassembly, capture or log that a later step or work item will read is written, or
-copied in the step that makes it, to the work item's folder when it is small enough to commit, or
-else to the project's data area; the artifact that cites it names the path and its host. `/tmp` and a
-session scratchpad are cleared at a reboot, and the source the evidence was made from may change
-before the later step runs, as when an update replaces the binary a baseline was taken from.
-Source: WIs 2149, 2620.
+### Keep Evidence a Later Step Reads in a Store That Keeps It
+A baseline, disassembly, capture, log or check result that a later step or work item will read is
+written, or copied in the step that makes it, to the work item's folder when it is small enough to
+commit, or else to the project's data area; the artifact that cites it names the path and its host.
+The source the evidence was made from may change before the later step runs, as when an update
+replaces the binary a baseline was taken from. A store that does not keep what was written to it
+loses the evidence: `/tmp` and a session scratchpad are cleared at a reboot, a log rewritten at each
+launch keeps only the last run, a rotating log drops its oldest lines, and a size-capped log drops
+either its oldest lines or everything past its cap, which a long run or another writer's output can
+reach. A check whose results only a log that keeps part of what was written to it would hold writes
+them to a results file of its own that a later run does not overwrite. Where the check cannot be
+changed, its output is redirected to a file. Where that cannot be done either, a log that drops its
+oldest lines is copied during the run, before they go, and a log rewritten at each launch is copied
+before the next launch; no copy recovers what a log refused past its cap. A session that hands a run
+of such a check to someone else puts the redirect or the copy in its instructions. The file that
+holds the results is copied to the work item's folder or the project's data area when the run that
+wrote it ends, or, for a run someone else made, at the start of the step that next reads it. Source:
+WIs 2149, 2620, 2622.
 
 ### A Failure That Outlives Its Recovery Time Is Not Contention
 Contention clears at the rate the system retries. A failure that persists for many multiples of its
