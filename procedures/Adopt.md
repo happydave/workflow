@@ -62,8 +62,8 @@ file taken as-is stays byte-identical for Fidelity.
 
 - **Fidelity** — every take row landed (a file taken as-is is byte-identical to the source: `cmp`),
   every decline row is absent, and `git diff --cached --name-only` lists no file outside the
-  inventory and the indexes step 4 updates but another session's staged paths, which are left as
-  they are (`GitCommit.md` step 2).
+  inventory and the indexes, cross-references and pipeline listings step 4 moves, other than another
+  session's staged paths, which are left as they are (`GitCommit.md` step 2).
 - **Leak gate** — the redaction list from step 3 over the staged diff, output pasted into `adopt.md`
   (into `workflowchange.md`'s Gates for the workflow repo), must be empty. When the target is the
   workflow repo, the site term list is appended to the redaction list and the gate runs as
@@ -73,7 +73,10 @@ file taken as-is stays byte-identical for Fidelity.
   git diff --cached | grep -inE 'term1|term2|term3'
   ```
 
-  Placeholders only in the example: a real term written here trips the gate on this procedure.
+  Placeholders only in the example: a real term written here trips the gate on this procedure. The
+  command reads the whole index; a hit is located by re-running it over each staged path
+  (`git diff --cached -- <path> | grep -inE '…'`), and one in another session's path is handled as
+  `WorkflowChange.md`'s *Leak gate* says.
 
 - **Coherence** — `skills/markdown.md` build gates on every touched document (links resolve,
   structure holds) and `internal/dupcheck.py` over them; every new procedure or skill has its
@@ -115,4 +118,4 @@ Confirmed by <owner> on <date>.
 
 - Take an item whole or decline it. Where only part is generic, the redacted rewrite is the item.
 - Adopted prose keeps the source's voice where it is directive; its history is not adopted.
-- 118 lines, over the 100-line target: both directions, the template, and the workflow-repo hand-off.
+- 121 lines, over the 100-line target: both directions, the template, and the workflow-repo hand-off.
