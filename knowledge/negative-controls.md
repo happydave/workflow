@@ -52,49 +52,76 @@ owes only these.
   `skills/markdown.md`, *Scripted Multi-Substitution Edits*, gives for documents, without its option
   of writing after each substitution, which leaves a break half-applied when a later target is
   missing. Replacements that touch the same line are written as one edit of it, since the first
-  rewrites the line the second matches. Copies, their recorded hashes and a script's list of the
-  files it places in the tree go in **the copy directory**,
+  rewrites the line the second matches. Copies, their recorded hashes, and a script's `pid` file and
+  list of the paths it places in the tree go in **the copy directory**,
   `<scratch directory>/breaks/<work item>-<step>/`, named for the loop that takes them: `code` for
   `Code.md` step 4's loop, Code Review's return to it included, and `test` for Test's controls and a
   sweep, so that no session or step reads another's copies, still in use, as an unfinished restore
-  of its own; logs go elsewhere. A script that applies a break carries the control through the
-  applied-state check, the run and any liveness probe the result owes, then ends with `exit 0`,
-  leaving the restore to its trap's handler so that the restore runs once. It captures the run's
-  status (`rc=0; cmd > log 2>&1 || rc=$?`), so an expected failure does not end it under `set -e`,
-  and writes it to its log (`echo "rc=$rc" >> log`). It lists each file it will place in the tree,
-  such as a probe, before creating it; a placed file is a path absent before the script runs, and
-  the script refuses to list one that exists. Once the copies and their recorded hashes are in
-  place, and before its first edit, it sets a `trap` on EXIT, INT, TERM and PIPE, each handing the
-  handler the status to exit with — `trap 'restore $?' EXIT`, and 128 plus the signal's number for a
-  signal, `trap 'restore 143' TERM` — since any command the handler runs first replaces `$?`. The
-  handler then clears the EXIT trap and ignores the signals (`trap - EXIT; trap '' INT TERM PIPE`),
-  since bash runs the EXIT trap again when a signal's handler calls `exit` and a second signal would
-  cut the restore short, and runs without `set -e`: it writes each file's diff against its copy to a
-  log, restores from the copies, removes the listed files (`rm -f`), checks the hashes, empties the
-  copy directory once they match, and exits with the status it was handed, or 1 where that is 0 and
-  a check failed. That diff log, read once the script ends, stands in for the look before restoring
-  that the bullet above asks for: a break it shows other than the one intended voids the run's
-  result, and any other edit it shows is carried over from it as from a leftover's diff, below. A
+  of its own; logs go elsewhere. Before anything else, a script that applies a break exits with
+  status 2 if the copy directory holds anything, writing why to its log, since a run over a leftover
+  would copy the broken file as the original, and otherwise writes its PID and name there
+  (`echo "$$ $0" > "$dir/pid"`), then takes the copies and records their hashes itself. It carries
+  the control through the applied-state check, the run and any liveness probe the result owes, then
+  ends with `exit 0`, leaving the restore to its trap's handler so that the restore runs once. It
+  captures the run's status (`rc=0; cmd > log 2>&1 || rc=$?`), so an expected failure does not end
+  it under `set -e`, and writes it to its log (`echo "rc=$rc" >> log`). Once the copies and their
+  recorded hashes are in place, and before it lists, creates or edits anything else, it sets a
+  `trap` on EXIT, INT, TERM and PIPE, each handing the handler the status to exit with —
+  `trap 'restore $?' EXIT`, and 128 plus the signal's number for a signal, `trap 'restore 143' TERM`
+  — since any command the handler runs first replaces `$?`. Bash runs a trapped signal's handler
+  only once the foreground command exits, so where a step carries its own time limit (`timeout -k`,
+  `go test -timeout`) or can outlive a TERM, the outer `timeout`'s limit is set above the script's
+  whole course (the steps before the run, the run's limit and kill grace, and any later step bounded
+  the same way), with an outer grace that covers the restore; otherwise the outer KILL lands first
+  and the handler never runs. It then lists each path it will place in the tree, such as a probe,
+  before creating it, a directory before anything in it; a placed path is one absent before the
+  script runs, and the script refuses to list one that exists. The handler clears the EXIT trap and
+  ignores the signals (`trap - EXIT; trap '' INT TERM PIPE`), since bash runs the EXIT trap again
+  when a signal's handler calls `exit` and a second signal would cut the restore short, and runs
+  without `set -e`: it writes each file's diff against its copy to a log, restores from the copies,
+  removes the listed paths, last listed first, a file with `rm -f` and a directory with `rmdir`,
+  which leaves one that still holds anything, checks the hashes and that every listed path is gone,
+  empties the copy directory once every check passes, and exits with the status it was handed, or 1
+  where that is 0 and a check failed. Until the restore, the tree is left as the break made it,
+  since the handler's diff log shows only the copied files and its restore reverts any edit to them.
+  That diff log, read once the script ends, stands in for the look before restoring that the bullet
+  above asks for: anything it shows other than the intended break voids the run's result, since the
+  run may have read it, and a voided run is run again. An edit the log shows that is not a break is
+  carried back by hand from it, onto the restored file before the run is repeated or, where it
+  belongs to a later change, once this change's breaks are done, and the log is kept until then. A
   restore made by hand empties the copy directory once its hashes match too. A kill no trap catches,
-  such as the KILL `timeout -k` sends, leaves the break applied and its copies in place, so before a
-  break's copies are taken, scripted or by hand, and after a change's last break in Code's loop,
-  anything still in the copy directory is an unfinished restore, settled before anything is copied
-  again. Each file's diff against its copy is written to a file and read first. A copy that matches
-  its recorded hash is restored from, and the restored file's hash checked; a copy with no recorded
-  hash, or one that does not match it, is never restored from, and any break its diff shows is
-  undone by hand. Either way, and for the handler's diff log too, an edit a diff shows beyond the
-  control's own (its break and the files it placed) is carried onto the restored file by hand from
-  the saved diff, the listed files are removed, and the copy directory is emptied. A command that
-  edits or restores files, or whose exit status is read — a break script, a control's run, an
-  applied-state or hash check, the assertion that every target matches — sends its output to a file
-  by redirection (`> log 2>&1`), never through a pipe, `tee` included, and the file is read
-  afterwards, as `skills/go.md` says of a gate but without its `PIPESTATUS` exception: a pipeline's
-  status is its last command's, and a reader that closes early, such as `head`, kills the command
-  with SIGPIPE before its later lines run. A command substitution with no pipe inside it, in a plain
-  assignment such as `h=$(sha256sum -- "$copy")`, reads the whole output and keeps the command's
-  status, and stands in for the file; `local`, `export` and `declare` replace that status with their
-  own (WIs 1557, 1727, 2199, 2424, 2462, 2822; the handler's second run and the leftover copy, WI
-  2893).
+  such as the KILL `timeout -k` sends, leaves the break applied and its copies in place, so anything
+  still in the copy directory is an unfinished restore, and the run that left it has no result,
+  whatever its log says, and is run again. Such a leftover is settled before a break's copies are
+  taken, scripted or by hand; when a session resumes after a compaction or a restart, before it
+  edits any file in the tree; and after a loop's last break, so that the copy directory is empty
+  before Code's next change starts, `Code.md` step 5 runs or Code Review records the finding it
+  returned resolved, and before Test's controls or a sweep take their diff against the starting
+  commit. It is settled only once the script its `pid` file names has ended, `ps -p <pid> -o args=`
+  no longer naming it where the script runs (inside its container, for a script run in one), since a
+  running script's handler would restore over the settled file later. Each file's diff against its
+  copy is written to a file and read first. A copy that matches its recorded hash is restored from,
+  the restored file's hash is checked, and an edit the saved diff shows beyond the break is carried
+  onto the restored file by hand; lines it shows missing from the end of the file are a restore the
+  kill cut short, not an edit. A copy with no recorded hash, or one that does not match it, is never
+  restored from, and its diff is not read beyond the break, since a copy cut short is no record of
+  the file: the file is kept as it stands, and the break, as the script or the work item's log names
+  it, is undone by hand where the file still holds it. Then the listed paths are removed, a placed
+  directory that still holds anything once its contents have been read and removed by hand, and the
+  copy directory is emptied. A command that edits or restores files, or whose exit status is read —
+  a break script, a control's run, an applied-state or hash check, the assertion that every target
+  matches — sends its output to a file by redirection (`> log 2>&1`), never through a pipe, `tee`
+  included, and the file is read afterwards, as `skills/go.md` says of a gate but without its
+  `PIPESTATUS` exception: a pipeline's status is its last command's, and a reader that closes early,
+  such as `head`, kills the command with SIGPIPE before its later lines run. A command substitution
+  with no pipe inside it, the only one in a plain assignment such as `h=$(sha256sum < "$file")`,
+  reads the whole output and keeps the command's status, and stands in for the file; `${h%% *}` is
+  then the hash alone, without a pipe into `cut`, since a hash of standard input carries no file
+  name for `sha256sum` to escape. An assignment with two substitutions keeps the last one's status,
+  and a declaration that assigns (`local`, `export`, `declare`, `readonly`) replaces it with its
+  own, so a variable is declared in a command of its own, before it is assigned (`local h; h=$(…)`)
+  or, for `readonly`, after (`h=$(…); readonly h`) (WIs 1557, 1727, 2199, 2424, 2462, 2822; the
+  handler's second run and the leftover copy, WIs 2893, 2916).
 - **Bound every call a break could leave blocking, before the first control.** A test of a call that
   can block or loop once the behavior under control is gone — a server that starts, a client that
   waits for a callback, an argument loop whose exit the break removes — runs that call under its own
@@ -114,10 +141,15 @@ owes only these.
   the targeting assertion's own only where the stopped call is the one that assertion reads, and
   otherwise the table's row *fails at an earlier assertion, or before any assertion runs* applies
   (WIs 1310, 2524, 2835).
-- **Run with any compiled-code cache off** — for Python, `-B` with `__pycache__` removed; Go's
-  caches key on content, so `-count=1` is enough there. A cache revalidated by timestamp and size
-  runs the previous break after a same-size edit within the timestamp's resolution, while the
-  source still reads as the new break (WI 1732).
+- **Run with any compiled-code cache off** — for Python, `PYTHONDONTWRITEBYTECODE=1` in the
+  environment of every run, with no `-I` or `-E`, which make the interpreter ignore it, no pycache
+  prefix (`PYTHONPYCACHEPREFIX` unset, no `-X pycache_prefix`), and every `__pycache__` under the
+  tree removed before each run: a run that writes no bytecode still reads what an earlier one wrote,
+  such as the run that saw a change's tests pass, `-B` reaches only the interpreter it is passed to,
+  not an entry script such as `pytest` or a child interpreter, and a prefix keeps the cache outside
+  `__pycache__`. Go's caches key on content, so `-count=1` is enough there. A cache revalidated by
+  timestamp and size runs the previous break after a same-size edit within the timestamp's
+  resolution, while the source still reads as the new break (WIs 1732, 2916).
 
 ### Read what came back
 

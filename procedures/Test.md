@@ -82,11 +82,11 @@ For each control run here:
   a break could leave blocking*);
 - commit step 2's fixes and the review's test changes first, then start each control from that
   commit and restore to it from copies checked by hash (`knowledge/negative-controls.md`), with
-  compiled-code caches off; when the last one is done, a diff
+  compiled-code caches off; when the last one is done, the copy directory is empty and a diff
   against that commit shows nothing;
-- apply each break whole, restore a scripted break from a trap however its script ends, and send
-  the output of every command that edits or restores files, or whose exit status is read, to a file
-  by redirection, never through a pipe
+- apply each break whole, restore a scripted break once, by its trap's handler, however its script
+  ends, settle any leftover, and send the output of every command that edits or restores files, or
+  whose exit status is read, to a file by redirection, never through a pipe
   (`knowledge/negative-controls.md`, *Apply a break whole, and restore it however its script ends*);
 - express the break so the artifact still builds — flip the whole condition, assign the zero
   value, discard the result, return early (`skills/go.md` for Go) — and verify it applied before
