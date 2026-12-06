@@ -134,7 +134,16 @@ Each result is recorded; a failed gate returns to the Draft, with the whole set 
   adoptions, code items and re-entries reach it — and a section outside every step for its scope.
   The Draft section of `workflowchange.md`, kept even for an item that skips the Draft step, says
   why the placement covers every such case, restated when a fix moves the rule. That place can be a
-  step other than the one the work item names. Source: WIs 2857, 2889.
+  step other than the one the work item names. Each obligation the change adds or widens, a must or
+  must not a session did not have, meets `AGENTS.md`, *Stance*: its Source line names, by ID, two or
+  more work items whose sessions met the failure, or the one where it caused a loss; for an adoption
+  or a change to code, the record's Draft entry for it names them. One that does not is put to the
+  owner with a recommendation, splitting it into its own item among the options, before the
+  Independent review is dispatched: the work item takes `gate: human` and the whole change waits, a
+  hold rather than a failed gate. The owner's ruling then stands where the occurrences would. One
+  without them that a later fix adds is put to the owner before the next round; after the last
+  round, it is open. Source: WIs 2857, 2889; the admission bar, WIs 2810, 2893, 2916, whose
+  obligations with no occurrence reached the owner only at the commit.
 - **Plan** — at the procedure tier, every requirement of `plan.md` ticked against the draft;
   recorded as not applicable at the others.
 
@@ -150,13 +159,15 @@ not; is the tier right; which of its rules may rest on review (*Application test
 reports to the dispatching session and holds read-only authority.
 
 Every finding quotes the line it rests on, by file and line; one without is re-asked once, then
-judged on the author's own check of its claim. Each is tagged Blocking — the change as committed
-would mislead a session — or Non-blocking. The author checks each against the file and records it
-**confirmed** (fixed, re-entry applied), **noted** (true, Non-blocking, left with the reason),
-**refuted** (with the text that refutes it, never on preference alone), or **open**. Up to three
-rounds; what remains after the third, a rule-changing fix made in it included, is open. The mode is
-`external`, or `self-applied` only when no fresh agent can be started, with the reason (`AGENTS.md`,
-*A review is never skipped for want of a reviewer*).
+judged on the author's own check of its claim. One that rests on how a command or tool behaves says
+whether the reviewer ran it (`skills/evidence.md`,
+*A Value Comes From Output or the Artifact It Describes*). Each is tagged Blocking — the change as
+committed would mislead a session — or Non-blocking. The author checks each against the file and
+records it **confirmed** (fixed, re-entry applied), **noted** (true, Non-blocking, left with the
+reason), **refuted** (with the text that refutes it, never on preference alone), or **open**. Up to
+three rounds; what remains after the third, a rule-changing fix made in it included, is open. The
+mode is `external`, or `self-applied` only when no fresh agent can be started, with the reason
+(`AGENTS.md`, *A review is never skipped for want of a reviewer*).
 
 ### Application test
 
@@ -170,34 +181,35 @@ rounds; what remains after the third, a rule-changing fix made in it included, i
   keep a command log in its own directory, and an outcome read from the run's account alone is
   recorded as a limit. A rule the change places gets a scenario of its own (a procedure-tier
   restructure's may serve, *Procedure*) when it adds an obligation at a decision point, or when
-  misreading it as written would fail silently, or where that is in doubt. Any other rule (a
-  correction or completion of an existing rule, a settled disagreement between two existing
-  sentences, a mechanical fact) rests on the Independent review and the Examples run, is kept on
-  them, and is named with its reason in the Application Test section. A rule that owes a scenario
-  and has none holds keep-or-drop for the owner. Arm A gets the touched documents as they stand at
-  the base, arm B as this change stages them; the prompt is identical and also names the documents
-  the touched ones cite; each run is a fresh agent told nothing about the change; at least two runs
-  per arm. Each arm sees only its own version, including what the harness loads into every agent,
-  which can be a copy taken before the edit as well as after it: run arm A before the edit reaches
-  the tree that harness reads — as early as the Work item step — or from a base checkout only when
-  every document it loads comes from there, run arm B only once the staged text has reached that
-  tree, and, where the harness copies its documents at session start, in a session started after it,
-  never a subagent of an earlier one, and record any exposure of either arm, a re-run after the edit
-  included, as a limit on the result. B passes when every B run gives the required outcome; a B run
-  that does not give it returns the change to the Draft, with re-entry applied, or, where its gap
-  report shows the scenario at fault, the scenario is reworked and every arm re-runs. **Any** A run
-  that gives it is a finding: rework the scenario so the rule decides the outcome, or record that it
-  does not and hold keep-or-drop for the owner, unless the silent-base pattern below decides keep.
-  Where every A run that gives it also names the base text's silence on the rule as a gap, record
-  that silent-base pattern beside the tally: those runs reached the outcome on judgement the text
-  did not require. When B passes and the rule's Source cites two or more real occurrences — sessions
-  that met the failure in the work the rule governs — the pattern decides keep: the Application test
-  is recorded as passed with the pattern beside the tally, and the change goes on to its commit.
-  Where the pattern holds but those conditions do not, a hold's recommendation names it, and the
-  owner rules on that pattern, not on the tally alone. Source: WIs 2035, 2854; an outcome read at
-  the wrong point in the run, WIs 2854, 2857; the disposition, the owner, 2026-12-01 (WI 2874's
-  amendment), after holds on WIs 2035, 2849, 2854, 2857, 2874, 2875; which rules get a scenario of
-  their own, the owner, 2026-12-04 (WI 2918).
+  misreading it as written would fail silently, or where that is in doubt, a reviewer's finding that
+  it owes one included, whatever its disposition. Any other rule (a correction or completion of an
+  existing rule, a settled disagreement between two existing sentences, a mechanical fact) rests on
+  the Independent review and the Examples run, is kept on them, and is named with its reason in the
+  Application Test section. A rule that owes a scenario and has none holds keep-or-drop for the
+  owner. Arm A gets the touched documents as they stand at the base, arm B as this change stages
+  them; the prompt is identical and also names the documents the touched ones cite; each run is a
+  fresh agent told nothing about the change; at least two runs per arm. Each arm sees only its own
+  version, including what the harness loads into every agent, which can be a copy taken before the
+  edit as well as after it: run arm A before the edit reaches the tree that harness reads — as early
+  as the Work item step — or from a base checkout only when every document it loads comes from
+  there, run arm B only once the staged text has reached that tree, and, where the harness copies
+  its documents at session start, in a session started after it, never a subagent of an earlier one,
+  and record any exposure of either arm, a re-run after the edit included, as a limit on the result.
+  B passes when every B run gives the required outcome; a B run that does not give it returns the
+  change to the Draft, with re-entry applied, or, where its gap report shows the scenario at fault,
+  the scenario is reworked and every arm re-runs. **Any** A run that gives it is a finding: rework
+  the scenario so the rule decides the outcome, or record that it does not and hold keep-or-drop for
+  the owner, unless the silent-base pattern below decides keep. Where every A run that gives it also
+  names the base text's silence on the rule as a gap, record that silent-base pattern beside the
+  tally: those runs reached the outcome on judgement the text did not require. When B passes and the
+  rule's Source, or the Draft entry *Fit* names for it, cites two or more real occurrences —
+  sessions that met the failure in the work the rule governs — the pattern decides keep: the
+  Application test is recorded as passed with the pattern beside the tally, and the change goes on
+  to its commit. Where the pattern holds but those conditions do not, a hold's recommendation names
+  it, and the owner rules on that pattern, not on the tally alone. Source: WIs 2035, 2854; an
+  outcome read at the wrong point in the run, WIs 2854, 2857; the disposition, the owner, 2026-12-01
+  (WI 2874's amendment), after holds on WIs 2035, 2849, 2854, 2857, 2874, 2875; which rules get a
+  scenario of their own, the owner, 2026-12-04 (WI 2918).
 - **Procedure** — the A/B test as for a rule where the change replaces or restructures existing
   text, arm A being what carried such work before; the silent-base pattern applies where the change
   also alters what a session does. A restructure meant to keep behaviour requires the old outcome of
@@ -235,7 +247,7 @@ Tickets-repo artifacts may be committed on sight before then.
 **Tier:** <wording | rule | procedure> — <reason>
 
 ## Draft
-- <each rule's step or section, and why it reaches every case; none at the wording tier>
+- <each rule's step or section, and why it reaches every case; each new obligation's occurrences or the owner's ruling; none at the wording tier>
 ## Voice
 - <the record; for a code item, a pointer to its `voice.md`>
 ## Gates
@@ -257,4 +269,4 @@ Tickets-repo artifacts may be committed on sight before then.
   itself changes: a new term is a claim about the tree, not only about this diff.
 - A site-specific fact that a generic procedure genuinely needs is a sign the procedure should
   name a role and let the overlay supply the value — not a reason to publish the value.
-- 260 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
+- 272 lines, over the 100-line target: a pipeline with its gate texts and its artifact template.
