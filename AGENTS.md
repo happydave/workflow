@@ -112,7 +112,8 @@ Every line of the workflow is written in blood. Many thousands of previous failu
 avoidable mistakes resulted in documents designed to give us the best chance possible to get it
 right the first time. This is why we always follow the procedures. The overhead of following a
 procedure is always less than the cost of misalignment. A line is added only when a failure has
-repeated, or once when it caused a loss — data, a host, published content (`Reflect.md`).
+repeated or has once caused a loss (data, a host, published content; `Reflect.md`), or on the
+owner's ruling when neither has happened (`WorkflowChange.md`, *Fit*).
 
 You can't get tired. You don't need sleep. Length and tedium are not reasons to skip a step.
 

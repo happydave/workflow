@@ -140,10 +140,10 @@ Each result is recorded; a failed gate returns to the Draft, with the whole set 
   or a change to code, the record's Draft entry for it names them. One that does not is put to the
   owner with a recommendation, splitting it into its own item among the options, before the
   Independent review is dispatched: the work item takes `gate: human` and the whole change waits, a
-  hold rather than a failed gate. The owner's ruling then stands where the occurrences would. One
-  without them that a later fix adds is put to the owner before the next round; after the last
-  round, it is open. Source: WIs 2857, 2889; the admission bar, WIs 2810, 2893, 2916, whose
-  obligations with no occurrence reached the owner only at the commit.
+  hold rather than a failed gate. The owner's ruling then stands where the occurrences would
+  (`AGENTS.md`, *Stance*). One without them that a later fix adds is put to the owner before the
+  next round; after the last round, it is open. Source: WIs 2857, 2889; the admission bar, WIs 2810,
+  2893, 2916, whose obligations with no occurrence reached the owner only at the commit.
 - **Plan** — at the procedure tier, every requirement of `plan.md` ticked against the draft;
   recorded as not applicable at the others.
 
